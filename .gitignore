@@ -1,1 +1,14 @@
 *_original_4k.jpg
+
+# Credentials and local secrets. Never publish: this repo is public and served by GitHub Pages.
+google-analytics-mcp/
+*service-account*.json
+.env
+.env.*
+!.env.example
+
+# Internal agent instructions. Kept on disk, not published.
+CLAUDE.md
+
+# Duplicate CV copies. The published CV is CV.pdf (and cv/CV.pdf).
+CV_*.pdf
