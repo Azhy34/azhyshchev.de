@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="/js/cookie-consent.js" defer></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="How to measure AI hallucination rate (%) and reduce LLM hallucinations using Contract-First Pydantic tools, Golden Dataset LLM evaluation, Groundedness, and Cloud Monitoring.">
+  <meta name="keywords" content="AI Hallucination Rate, AI Hallucinations, LLM Hallucinations, LLM Evaluation, Golden Dataset, LLM Observability, AgentOps, Groundedness, Google ADK, Vertex AI Evaluation, Pydantic, Cloud Monitoring">
+  <meta name="author" content="Mikhail Azhyshchev">
+  <link rel="canonical" href="https://azhyshchev.de/articles/ai-hallucination-rate-llm-evaluation/">
+  <link rel="alternate" hreflang="en" href="https://azhyshchev.de/articles/ai-hallucination-rate-llm-evaluation/" />
+  <link rel="alternate" hreflang="de" href="https://azhyshchev.de/de/artikel/ki-halluzinationen-messen-vermeiden/" />
+  <link rel="alternate" hreflang="x-default" href="https://azhyshchev.de/articles/ai-hallucination-rate-llm-evaluation/" />
+
+  <meta property="og:title" content="AI Hallucination Rate (%): How to Measure and Reduce LLM Hallucinations | Mikhail Azhyshchev">
+  <meta property="og:description" content="Production AgentOps blueprint: measure AI Hallucination Rate (%) with 0-token Python output guards, Pydantic Ground Truth state, and Golden Dataset CI/CD gates.">
+  <meta property="og:url" content="https://azhyshchev.de/articles/ai-hallucination-rate-llm-evaluation/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://azhyshchev.de/articles/ai-hallucination-rate-llm-evaluation/cover.jpg">
+  <meta property="og:locale" content="en_US">
+
+  <title>AI Hallucination Rate (%): Measure &amp; Reduce LLM Hallucinations | Mikhail Azhyshchev</title>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://azhyshchev.de/articles/ai-hallucination-rate-llm-evaluation/#article",
+        "headline": "AI Hallucination Rate (%): How to Measure and Reduce LLM Hallucinations in Agent Pipelines",
+        "description": "How to measure AI hallucination rate (%) in production with Contract-First Pydantic tools, 0-token Python output guards, Cloud Monitoring Logs-based Metrics, and Golden Dataset CI/CD gates.",
+        "author": { "@id": "https://azhyshchev.de/#person" },
+        "publisher": { "@id": "https://azhyshchev.de/#person" },
+        "datePublished": "2026-12-16",
+        "dateModified": "2026-12-16",
+        "inLanguage": "en",
+        "image": "https://azhyshchev.de/articles/ai-hallucination-rate-llm-evaluation/cover.jpg",
+        "keywords": "AI Hallucination Rate, AI Hallucinations, LLM Hallucinations, LLM Evaluation, Golden Dataset, LLM Observability, AgentOps, Groundedness, Google ADK",
+        "url": "https://azhyshchev.de/articles/ai-hallucination-rate-llm-evaluation/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate AI Hallucination Rate (%) in a production agent pipeline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Store verified tool outputs in session state as Ground Truth, audit every agent draft reply in pure Python before returning it, and emit a structured JSON log event (grounding_audit) on every turn with hallucination_detected set to true or false. Divide hallucinations_total by audit_total in Cloud Monitoring to track a real-time percentage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should you run an LLM-as-a-Judge synchronously before every user reply?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Running an LLM judge synchronously doubles response latency, increases token spend, and introduces a second model that can fail. Run deterministic Python code guards synchronously on 100% of traffic (0 extra tokens, under 10ms) for factual checks, and run LLM-as-a-Judge asynchronously on a 5% production log sample and in Staging CI/CD pipelines."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a Golden Dataset in LLM evaluation and how do you build one?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A Golden Dataset (for example, *.evalset.json in Google ADK) is a curated set of user prompts, expected tool call trajectories, and reference answers used as unit tests for nondeterministic AI agents. You build it from ADK Web sessions (Add to Eval Set), Synthetic User Simulation for edge cases, and every real hallucination caught in production logs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between factual hallucination checks and Groundedness?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Factual output guards verify exact values in code: fake shortlinks, unknown URLs, price or rating mismatches, and ignored ZERO_RESULTS flags. Groundedness is a 1-to-5 autorater metric (for example in Vertex AI Gen AI Evaluation Service) that checks semantic fidelity, such as catching an agent recommending a Monday visit when the tool returned Closed on Mondays."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/jetbrains-mono-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/jetbrains-mono-cyrillic.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+    :root { --sky: #61b5e8; --mint: #b9ddb7; --cream: #f8f0dc; --yellow: #f5c84b; --pink: #efb2d5; --blue: #d8ebff; --peach: #f7d4b1; --coral: #ff9a77; --rose: #ecb0c4; --black: #111111; --white: #ffffff; --accent: var(--coral); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; font-family: 'JetBrains Mono', monospace; color: var(--black); background: linear-gradient(120deg, var(--sky) 0 34%, var(--peach) 34% 55%, var(--coral) 55% 72%, var(--rose) 72% 100%); padding: 48px 24px; }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1320px, 100%); margin: 0 auto; border: 3px solid var(--black); box-shadow: 12px 12px 0 var(--black); background: var(--mint); display: grid; grid-template-columns: 250px 1fr; min-height: 820px; overflow: hidden; }
+    .sidebar { border-right: 3px solid var(--black); padding: 20px 18px; display: flex; flex-direction: column; gap: 22px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 8px; }
+    .brand-badge { width: 42px; height: 34px; border: 2px solid var(--black); background: var(--white); box-shadow: 3px 3px 0 var(--black); display: grid; place-items: center; font-size: 1rem; font-weight: 800; }
+    .nav { display: flex; flex-direction: column; gap: 8px; }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; font-size: 0.9rem; font-weight: 700; border: 2px solid transparent; transition: transform 0.18s ease; }
+    .nav-item:hover { transform: translate(-2px, -2px); }
+    .nav-item.active { border-color: var(--black); background: var(--white); box-shadow: 4px 4px 0 var(--black); }
+    .icon-box { width: 34px; height: 34px; border: 2px solid var(--black); background: var(--white); display: grid; place-items: center; font-weight: 800; font-size: 0.85rem; }
+    .nav-item.active .icon-box { background: var(--yellow); }
+    .sidebar-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+    .socials { display: flex; gap: 10px; padding-top: 8px; }
+    .social-link { width: 42px; height: 42px; border: 2px solid var(--black); background: var(--white); box-shadow: 3px 3px 0 var(--black); display: grid; place-items: center; font-weight: 800; }
+
+    .main { background: var(--cream); padding: 28px; }
+    .article-shell { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+    .article-hero { border: 3px solid var(--black); box-shadow: 8px 8px 0 var(--black); background: var(--blue); padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .article-type { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.8; }
+    .article-title { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.04em; }
+    .article-lead { font-size: 1rem; line-height: 1.65; opacity: 0.92; }
+
+    .metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-top: 8px; }
+    .metric-box { border: 2px solid var(--black); background: var(--white); padding: 14px; box-shadow: 4px 4px 0 var(--black); }
+    .metric-box strong { display: block; font-size: 1.15rem; font-weight: 800; }
+    .metric-box span { font-size: 0.75rem; opacity: 0.8; font-weight: 700; }
+
+    .article-body { display: flex; flex-direction: column; gap: 24px; }
+    .neo-card { border: 3px solid var(--black); background: var(--white); box-shadow: 6px 6px 0 var(--black); padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+    .section-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; }
+    .section-title { font-size: 1.38rem; font-weight: 800; line-height: 1.25; }
+    .prose { font-size: 0.94rem; line-height: 1.72; display: flex; flex-direction: column; gap: 14px; }
+    .prose ul, .prose ol { padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .prose code { background: var(--yellow); padding: 2px 6px; border: 1.5px solid var(--black); font-size: 0.86rem; font-weight: 700; }
+    .prose pre { background: #141923; color: #f4f7fb; border: 2px solid var(--black); padding: 18px; overflow-x: auto; font-size: 0.84rem; line-height: 1.55; box-shadow: 4px 4px 0 var(--black); }
+    .prose pre code { background: transparent; border: none; padding: 0; color: inherit; font-weight: 500; }
+    .article-figure { border: 3px solid var(--black); box-shadow: 6px 6px 0 var(--black); background: #0d1321; overflow: hidden; }
+    .article-figure img { width: 100%; height: auto; display: block; }
+    .article-figure figcaption { background: var(--white); border-top: 2px solid var(--black); padding: 10px 14px; font-size: 0.78rem; font-weight: 700; }
+
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; border: 2px solid var(--black); }
+    .compare-table th, .compare-table td { border: 2px solid var(--black); padding: 11px 12px; text-align: left; vertical-align: top; }
+    .compare-table th { background: var(--yellow); font-weight: 800; }
+
+    .highlight-box { border: 3px solid var(--black); background: var(--yellow); box-shadow: 6px 6px 0 var(--black); padding: 22px; font-weight: 700; font-size: 0.98rem; line-height: 1.6; }
+
+    .cta-strip { border: 3px solid var(--black); background: var(--black); color: var(--white); box-shadow: 8px 8px 0 var(--coral); padding: 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .cta-btn { border: 2px solid var(--white); background: var(--coral); color: var(--black); padding: 14px 24px; font-weight: 800; font-size: 1rem; box-shadow: 4px 4px 0 var(--white); }
+
+    .back-link { font-weight: 800; text-decoration: underline; margin-top: 10px; display: inline-block; }
+    .site-footer { margin-top: 12px; padding-top: 16px; border-top: 2px solid var(--black); font-size: 0.78rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; opacity: 0.85; }
+    .faq { display: flex; flex-direction: column; gap: 12px; }
+    details.faq-item { border: 2px solid var(--black); background: var(--cream); padding: 16px 18px; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    details.faq-item:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--black); }
+    details.faq-item summary { font-size: 0.9rem; font-weight: 800; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; user-select: none; list-style: none; }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; font-size: 1.4rem; font-weight: 900; flex-shrink: 0; line-height: 1; }
+    details.faq-item[open] summary::after { content: "-"; }
+    details.faq-item .faq-a { padding-top: 14px; font-size: 0.84rem; line-height: 1.7; }
+
+    @media (max-width: 1100px) { .shell { grid-template-columns: 220px 1fr; } .metrics-row { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 820px) { body { padding: 10px 8px 72px; } .shell { grid-template-columns: 1fr; box-shadow: 6px 6px 0 var(--black); min-height: unset; } .sidebar { border-right: none; border-bottom: 3px solid var(--black); padding: 10px 14px; flex-direction: row; align-items: center; justify-content: space-between; } .brand { font-size: clamp(0.95rem,2.5vw,1.6rem); } .nav { display: none; } .sidebar-bottom { display: none; } .main { padding: 14px; } }
+    @media (max-width: 520px) { .metrics-row { grid-template-columns: 1fr; } .article-title { font-size: 1.45rem; } }
+  </style>
+  <style>/* mobile.css */a.brand{text-decoration:none;color:inherit}.brand{font-size:clamp(0.95rem,2.5vw,1.6rem);letter-spacing:-0.05em}.nav-toggle{display:none}.mobile-bottom-nav{display:none}@media (max-width:820px){html,body{overflow-x:hidden !important;max-width:100vw !important}body{padding:10px 8px 72px}.shell{grid-template-columns:1fr;box-shadow:6px 6px 0 var(--black);min-height:unset !important;min-width:0 !important;max-width:100% !important}.sidebar{border-right:none;border-bottom:3px solid var(--black);padding:10px 14px;flex-direction:row;align-items:center;justify-content:space-between;gap:0;flex-wrap:nowrap}.brand{margin-bottom:0}.nav-toggle,.nav,.sidebar-bottom{display:none !important}.main{padding:10px;min-width:0 !important;max-width:100% !important}.mobile-bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:999;background:var(--white);border-top:3px solid var(--black);box-shadow:0 -4px 0 var(--black)}.mbn-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;color:var(--black);text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700;border-right:2px solid var(--black);min-height:56px}.mbn-item:last-child{border-right:none}.mbn-item.active{background:var(--black);color:var(--white)}.mbn-item.active .mbn-icon{background:var(--yellow);color:var(--black)}.mbn-icon{width:26px;height:26px;display:grid;place-items:center;border:2px solid var(--black);background:var(--white);font-size:0.65rem;font-weight:800}.mbn-label{font-size:0.58rem;font-weight:700;letter-spacing:-0.02em}.article-hero{padding:16px 14px !important}.article-shell,.article-body,.neo-card,.highlight-box,.prose{min-width:0 !important;max-width:100% !important;box-sizing:border-box !important}.neo-card{padding:16px !important}.cta-strip{flex-direction:column !important;align-items:stretch !important;padding:16px !important;gap:12px !important}.cta-btn{width:100% !important;text-align:center !important;display:block !important}table,.compare-table{display:block !important;width:100% !important;max-width:100% !important;overflow-x:auto !important;-webkit-overflow-scrolling:touch !important;box-sizing:border-box !important}pre{display:block !important;min-width:0 !important;max-width:100% !important;overflow-x:auto !important;white-space:pre-wrap !important;word-break:break-word !important;font-size:0.75rem !important}.metrics-row{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}@media (max-width:520px){body{padding:6px 4px 72px}.shell{box-shadow:3px 3px 0 var(--black)}.metrics-row{grid-template-columns:1fr !important}.mbn-label{font-size:0.52rem}.mbn-icon{width:24px;height:24px;font-size:0.6rem}}</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" data-nosnippet>
+      <a class="brand" href="/">
+        <div class="brand-badge">&lt;/&gt;</div>
+        <span>AZHYSHCHEV</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav">
+        <a class="nav-item" href="/"><span class="icon-box">H</span><span>Home</span></a>
+        <a class="nav-item" href="/ai-checker"><span class="icon-box">🤖</span><span>AI Checker</span></a>
+        <a class="nav-item" href="/experience"><span class="icon-box">E</span><span>Experience</span></a>
+        <a class="nav-item" href="/projects"><span class="icon-box">P</span><span>Projects</span></a>
+        <a class="nav-item active" href="/articles"><span class="icon-box">A</span><span>Articles</span></a>
+        <a class="nav-item" href="/skills"><span class="icon-box">S</span><span>Skills</span></a>
+        <a class="nav-item" href="/certifications"><span class="icon-box">🎓</span><span>Certificates</span></a>
+        <a class="nav-item" href="/contact"><span class="icon-box">C</span><span>Contact</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="nav-item" href="/CV.pdf" download><span class="icon-box">CV</span><span>Download CV</span></a>
+        <a class="nav-item" href="mailto:azhyshchev@gmail.com"><span class="icon-box">@</span><span>Email</span></a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="article-shell">
+        <header class="article-hero">
+          <div class="article-type">AgentOps &amp; LLM Observability · English</div>
+          <h1 class="article-title">AI Hallucination Rate (%): How to Measure and Reduce LLM Hallucinations in Agent Pipelines</h1>
+          <p class="article-lead">AI Hallucination Rate (%) measures the share of production agent replies that contradict or invent facts missing from verified tool outputs. You compute it at 0 extra LLM tokens by saving Pydantic tool contracts as Ground Truth in session state, auditing replies in pure Python, and dividing two Cloud Monitoring Logs-based Metrics.</p>
+
+          <div class="metrics-row">
+            <div class="metric-box"><strong>0 Tokens</strong><span>Sync Python Output Guard</span></div>
+            <div class="metric-box"><strong>&lt;10 ms</strong><span>Runtime Audit Overhead</span></div>
+            <div class="metric-box"><strong>&gt;3% Alert</strong><span>Cloud Monitoring Threshold</span></div>
+            <div class="metric-box"><strong>CI/CD Gate</strong><span>Golden Dataset + Groundedness</span></div>
+          </div>
+        </header>
+
+        <figure class="article-figure">
+          <img src="/articles/ai-hallucination-rate-llm-evaluation/cover.jpg" alt="HTTP 200 is not truth: dark production dashboard showing grounding_audit JSON log and AI Hallucination Rate dropping below 0.5% after Contract-First enforcement" loading="eager">
+          <figcaption>HTTP 200 OK does not catch factual LLM hallucinations. A 0-token Python guard logs every turn to Cloud Monitoring.</figcaption>
+        </figure>
+
+        <div class="article-body">
+          <section class="neo-card">
+            <div class="section-label">The Production Blind Spot</div>
+            <h2 class="section-title">Why HTTP 200 Monitoring Hides AI Hallucinations</h2>
+            <div class="prose">
+              <p>Standard backend monitoring tracks HTTP 500 errors, CPU load, and latency. For an AI agent connected to live APIs, those metrics miss the biggest failure mode. An agent can return HTTP 200 in 800ms and still quote a wrong price, invent a URL, or ignore an empty API response.</p>
+              <p>Even worse, if your output guard silently patches broken links or formatting errors without writing a log event, your dashboard shows 0% errors while the model keeps hallucinating.</p>
+              <p>Below is a practical, tool-specific blueprint you (or your coding agent) can drop into any Python, Google ADK, or LangGraph pipeline to measure AI Hallucination Rate (%) in Cloud Monitoring and catch regressions before deploy.</p>
+            </div>
+          </section>
+
+          <div class="highlight-box">
+            <strong>Production Definition:</strong> Hallucination Rate (%) is simple math: <code>failed grounding audits / total audited turns</code>. If you only log failures and skip clean turns, you have no denominator to compute a real percentage.
+          </div>
+
+          <section class="neo-card">
+            <div class="section-label">Stage 1 · Architecture</div>
+            <h2 class="section-title">1. How to Reduce AI Hallucinations First: Contract-First Tools and Ground Truth</h2>
+            <div class="prose">
+              <p>You cannot reliably audit free text against messy 10KB raw API dumps. Before measuring Hallucination Rate, enforce a <strong>Contract-First (Schema-Driven)</strong> pipeline where every tool returns only the exact fields required by your business logic, validated with Pydantic or JSON Schema.</p>
+              <pre><code>1. PRE-RELEASE (Stage 2: Test)
+   Golden Dataset -&gt; Groundedness + Tool Match -&gt; CI Gate
+
+2. PRODUCTION (Runtime, 0 tokens)
+   Pydantic Tool -&gt; state["ground_truth"] -&gt; Python Guard
+
+3. MONITORING (Stage 4: Live KPI)
+   JSON Log -&gt; hallucinations / audit_total = Rate (%)
+
+4. FEEDBACK LOOP
+   Every prod violation -&gt; added back to Golden Dataset</code></pre>
+              <p>Five engineering rules make this pipeline predictable:</p>
+              <ul>
+                <li><strong>Typed Tool Interfaces:</strong> Every tool accepts and returns a strict Pydantic JSON payload. No raw API walls of text enter the context window.</li>
+                <li><strong>Structured Outputs:</strong> Force the model to return a strict <code>output_schema</code> so downstream parsers never break.</li>
+                <li><strong>Context Engineering:</strong> Inject only the needed state variables, skills, and tool schemas into context to cut noise.</li>
+                <li><strong>Separation of Concerns:</strong> The LLM handles reasoning and tool selection. Deterministic Python code handles validation, state management, and final rendering.</li>
+                <li><strong>Reference-by-ID Grounding:</strong> Keep prices, URLs, and IDs inside Session State. Let the model select by ID, and let deterministic code inject the exact verified values.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="neo-card">
+            <div class="section-label">Stage 4 · Runtime Measurement</div>
+            <h2 class="section-title">2. How to Measure AI Hallucination Rate (%) in Production (3 Steps)</h2>
+            <div class="prose">
+              <p>Consider an agent calling location or catalog tools (such as <code>search_places</code>, <code>get_place_details</code>, and <code>resolve_photos_batch</code>) backed by a strict Pydantic contract returning <code>source_status</code>, <code>place_id</code>, <code>name</code>, <code>rating</code>, <code>maps_url</code>, <code>cdn_urls</code>, and <code>schedule</code>. Wire the live metric in 3 steps:</p>
+              <ol>
+                <li><strong>Store Ground Truth after every tool call:</strong> Inside <code>after_tool_callback</code> (or inside the tool service), save verified API facts into <code>state["ground_truth"]</code>: real IDs and names, <code>{name: rating}</code> and <code>{name: url}</code> maps, valid image CDN URLs, and a flag when <code>source_status == "ZERO_RESULTS"</code>.</li>
+                <li><strong>Audit the draft reply in <code>after_model_callback</code>:</strong> Before returning the reply to the user, deterministic Python code checks the draft against <code>state["ground_truth"]</code> across 4 concrete violations.</li>
+                <li><strong>Emit one structured JSON event on EVERY checked turn:</strong> Log both clean runs (<code>hallucination_detected: false</code>) and violations (<code>hallucination_detected: true</code>) to Cloud Logging.</li>
+              </ol>
+
+              <h3>The 4 Concrete Violations Checked by the Python Output Guard</h3>
+              <ul>
+                <li><strong>Fake Shortlink:</strong> The model invented a shortened map URL that never came from the API.</li>
+                <li><strong>Unknown URL / CDN:</strong> The reply includes a map or photo link missing from Ground Truth.</li>
+                <li><strong>Fact / Rating Mismatch:</strong> A price or rating next to an item disagrees with the tool payload (for example, API returned 180 EUR, agent wrote 120 EUR).</li>
+                <li><strong>Ignored ZERO_RESULTS:</strong> The tool returned <code>ZERO_RESULTS</code>, yet the agent still invented addresses or links from memory.</li>
+              </ul>
+
+              <pre><code>{
+  "event": "grounding_audit",
+  "tool": "google_maps",
+  "agent": "experience_guide",
+  "hallucination_detected": true,
+  "violation_type": "fake_maps_shortlink",
+  "session_id": "sess_9481a"
+}</code></pre>
+
+              <p>In Google Cloud Monitoring, create two <strong>Logs-based Metrics</strong> from that JSON stream:</p>
+              <ul>
+                <li><code>audit_total</code>: counts every log entry where <code>event="grounding_audit"</code>.</li>
+                <li><code>hallucinations_total</code>: counts entries where <code>event="grounding_audit"</code> AND <code>hallucination_detected=true</code>.</li>
+              </ul>
+              <p>Divide <code>hallucinations_total</code> by <code>audit_total</code> on your dashboard. You get a real-time <strong>AI Hallucination Rate (%)</strong> broken down by <code>violation_type</code>, with an automated alert if it crosses a threshold such as 3%.</p>
+            </div>
+          </section>
+
+          <section class="neo-card">
+            <div class="section-label">Stage 2 · CI/CD Quality Gate</div>
+            <h2 class="section-title">3. Pre-Release LLM Evaluation: Golden Dataset, Groundedness, and CI/CD Gates</h2>
+            <div class="prose">
+              <p>Runtime monitoring catches hallucinations after deployment. To block them before release, add automated <strong>AI agent evaluation</strong> to your Staging CI/CD pipeline.</p>
+              <p>Traditional unit tests break on LLMs because exact string assertions fail on valid phrasing: <code>"Yes, the tent is 199.99"</code> and <code>"Barely! It costs 199.99"</code> are both correct. The AgentOps solution is a <strong>Golden Dataset</strong> (stored as versioned <code>*.evalset.json</code> files) that grades every release through two lenses:</p>
+              <ul>
+                <li><strong>Trajectory and Tool Use (deterministic check):</strong> Compares expected vs. actual tool calls using <strong>Exact / In-Order Match</strong> (did <code>Lookup_Order</code> run before <code>Process_Refund</code>?), <strong>Precision</strong> (no unnecessary tools called), and <strong>Recall</strong> (no required tool skipped).</li>
+                <li><strong>Final Response Autorater (LLM Judge, scored 1 to 5):</strong> Grades the response against the Golden Dataset on <strong>Groundedness</strong> (did the agent invent facts or stick strictly to tool outputs?), <strong>Fulfillment</strong> (did it solve the user's goal?), and <strong>Tone</strong>.</li>
+              </ul>
+
+              <figure class="article-figure">
+                <img src="/articles/ai-hallucination-rate-llm-evaluation/golden-dataset-cicd.jpg" alt="Four-stage Pre-Release LLM Evaluation pipeline: ADK Web, Synthetic User Sim, and Prod Bug Loop feeding a Golden Dataset into Tool Trajectory and Vertex AI Autorater CI/CD gates" loading="lazy">
+                <figcaption>Closed-loop Pre-Release LLM Evaluation: build the Golden Dataset automatically and gate Staging deploys on Groundedness.</figcaption>
+              </figure>
+
+              <h3>Four Real Tools to Assemble and Run a Golden Dataset Fast</h3>
+              <ol>
+                <li><strong>Google ADK Web (Add to Eval Set):</strong> Run a verified conversation in the ADK web UI and save the prompt, tool trajectory, and expected reply straight into an <code>*.evalset.json</code> file.</li>
+                <li><strong>Synthetic User Simulation:</strong> Configure a second LLM with user personas and goals to stress-test multi-turn conversations in a sandbox and catch looping or routing failures early.</li>
+                <li><strong>Vertex AI Gen AI Evaluation Service (and <code>adk eval</code>):</strong> Run <code>groundedness</code>, <code>tool_use_quality</code>, and <code>helpfulness</code> automatically in Staging CI/CD. If Groundedness drops below threshold, block the deploy to Prod.</li>
+                <li><strong>Production Bug Feedback Loop:</strong> Every real hallucination caught by your runtime <code>grounding_audit</code> event gets added to the Golden Dataset as a permanent regression test.</li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="neo-card">
+            <div class="section-label">Speed vs. Semantics</div>
+            <h2 class="section-title">4. LLM Observability: Sync Code Guards vs. Async LLM-as-a-Judge</h2>
+            <div class="prose">
+              <p>Putting an LLM-as-a-Judge synchronously in front of every user reply doubles latency, doubles token spend, and adds a second model that can also fail. Split factual checks and semantic checks by speed:</p>
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>Check Type</th>
+                    <th>When It Runs</th>
+                    <th>Cost / Latency</th>
+                    <th>What It Catches</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Python Output Guard (Code)</strong></td>
+                    <td>Synchronous (100% traffic, before reply)</td>
+                    <td>0 tokens, &lt;10 ms</td>
+                    <td>Fake links, wrong prices or ratings, unknown URLs, ignored <code>ZERO_RESULTS</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>LLM-as-a-Judge (Autorater)</strong></td>
+                    <td>Asynchronous (5% prod logs + Staging CI/CD)</td>
+                    <td>Low (sampled)</td>
+                    <td>Semantic conflicts code cannot see (tool: <code>"Closed Mondays"</code> -&gt; agent: <code>"Visit Monday morning!"</code>)</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <h3>Copy-Paste Implementation Checklist (Hand to Your Coding Agent)</h3>
+              <pre><code>AGENT IMPLEMENTATION CHECKLIST (ANY PROJECT)
+
+1. Wrap every tool in a strict Pydantic output schema
+   (return only fields needed by business logic).
+2. Add after_tool_callback to save verified facts
+   (IDs, prices, URLs, ZERO_RESULTS) to ground_truth.
+3. Add after_model_callback (Python) to check replies
+   for fake links, unknown URLs, and fact mismatches.
+4. Emit JSON on EVERY turn to Cloud Logging:
+   {"event":"grounding_audit","hallucination_detected":bool}
+5. Create 2 Logs-based Metrics in Cloud Monitoring:
+   hallucinations_total / audit_total = Rate (%) (&gt;3% alert)
+6. Build a Golden Dataset (adk web + Synthetic User Sim),
+   gate Staging CI/CD on Groundedness, log prod bugs back.</code></pre>
+            </div>
+          </section>
+
+          <section class="neo-card">
+            <div class="section-label">Further Learning</div>
+            <h2 class="section-title">5. Going Deeper Into AgentOps on Google Cloud</h2>
+            <div class="prose">
+              <p>The operational model behind this blueprint comes from Google Cloud's course <a href="https://www.skills.google/course_templates/1782" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:800;">AgentOps: Operationalize AI Agents on Google Cloud</a>. It covers four operational blocks:</p>
+              <ul>
+                <li><strong>End-to-End Observability:</strong> Instrumenting multi-agent systems for full visibility into reasoning chains and tool calls.</li>
+                <li><strong>Proactive Monitoring:</strong> Building dashboards and alerts around agent KPIs (latency per turn, token spend, hallucination rate).</li>
+                <li><strong>CI/CD &amp; QA Automation:</strong> Running Golden Dataset evaluations and Staging quality gates on every code or prompt change.</li>
+                <li><strong>Enterprise Security Hardening:</strong> Locking down agent infrastructure, prompts, and responses for enterprise audits.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="neo-card">
+            <div class="section-label">FAQ</div>
+            <h2 class="section-title">Frequently Asked Questions: AI Hallucination Rate &amp; LLM Evaluation</h2>
+            <div class="faq">
+              <details class="faq-item">
+                <summary>How do you calculate AI Hallucination Rate (%) in a production agent pipeline?</summary>
+                <div class="faq-a">Store verified Pydantic tool outputs in session state (<code>state["ground_truth"]</code>), compare every agent draft reply against Ground Truth in pure Python, and emit one structured JSON event (<code>grounding_audit</code>) on every turn with <code>hallucination_detected</code> set to <code>true</code> or <code>false</code>. Divide <code>hallucinations_total</code> by <code>audit_total</code> in Cloud Monitoring.</div>
+              </details>
+              <details class="faq-item">
+                <summary>Should you put an LLM-as-a-Judge synchronously before every user response?</summary>
+                <div class="faq-a">No. Synchronous LLM judges double response latency, burn extra tokens on every turn, and introduce a second model that can hallucinate. Run 0-token Python guards synchronously on 100% of traffic for factual mismatches, and run LLM-as-a-Judge asynchronously on a 5% production log sample and in Staging CI/CD.</div>
+              </details>
+              <details class="faq-item">
+                <summary>How do you build a Golden Dataset without writing 100 test cases by hand?</summary>
+                <div class="faq-a">Combine three sources: export real verified conversations via Google ADK Web (<code>Add to Eval Set</code>), generate multi-turn stress tests using Synthetic User Simulation, and automatically append every real production failure flagged by your runtime <code>grounding_audit</code> log.</div>
+              </details>
+              <details class="faq-item">
+                <summary>What is Groundedness in Vertex AI Gen AI Evaluation Service?</summary>
+                <div class="faq-a">Groundedness is a 1-to-5 autorater score measuring whether an agent's final response sticks strictly to facts provided by its tools and retrieval context, catching semantic contradictions that regex or exact-match Python checks cannot see.</div>
+              </details>
+            </div>
+          </section>
+
+          <div class="cta-strip">
+            <div>
+              <strong>Need Predictable, Auditable AI Agents in Production?</strong>
+              <p>Book a 30-minute architecture session to add Contract-First guardrails, LLM observability, and CI/CD eval gates to your workflow.</p>
+            </div>
+            <a class="cta-btn" href="https://calendly.com/azhyshchev/30min?utm_source=portfolio&amp;utm_medium=website&amp;utm_campaign=booking&amp;utm_content=ai_hallucination_rate_article" target="_blank" rel="noopener noreferrer">Book 30-Min Strategy Call →</a>
+          </div>
+
+          <a class="back-link" href="/articles">← Back to Articles</a>
+
+          <footer class="site-footer" data-nosnippet>
+            <span>&copy; 2026 Mikhail Azhyshchev · AI-Enabled Automation Engineer, Munich</span>
+            <span><a href="/de/artikel/ki-halluzinationen-messen-vermeiden/" style="text-decoration:underline;">Auf Deutsch lesen (DE)</a> · <a href="/impressum" style="text-decoration:underline;">Impressum</a></span>
+          </footer>
+        </div>
+      </div>
+    </main>
+  </div>
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" data-nosnippet>
+    <a class="mbn-item" href="/"><span class="mbn-icon">&lt;/&gt;</span><span class="mbn-label">Home</span></a>
+    <a class="mbn-item" href="/ai-checker"><span class="mbn-icon">🤖</span><span class="mbn-label">AI Checker</span></a>
+    <a class="mbn-item" href="/experience"><span class="mbn-icon">E</span><span class="mbn-label">Experience</span></a>
+    <a class="mbn-item" href="/projects"><span class="mbn-icon">P</span><span class="mbn-label">Projects</span></a>
+    <a class="mbn-item active" href="/articles"><span class="mbn-icon">A</span><span class="mbn-label">Articles</span></a>
+    <a class="mbn-item" href="/contact"><span class="mbn-icon">C</span><span class="mbn-label">Contact</span></a>
+  </nav>
+  <script src="/js/nav.js" defer fetchpriority="low"></script>
+  <script src="/js/chat-widget.js" data-token="3530a5f865dcb0cc6489f5999cb0bfcb" defer></script>
+</body>
+</html>

@@ -611,6 +611,30 @@
         <!-- Article grid -->
         <div class="articles-grid" id="articlesGrid">
 
+          <!-- Card: AI Hallucination Rate (%): How to Measure and Reduce LLM Hallucinations -->
+          <article class="article-card" data-tags="ai-agents automation cloud" data-modal="modal-ai-hallucination-rate-llm-evaluation">
+            <div class="card-accent" style="background: var(--coral);"></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-type">AgentOps Blueprint</span>
+                <span class="card-readtime">7 min read</span>
+              </div>
+              <h2 class="card-title">AI Hallucination Rate (%): How to Measure and Reduce LLM Hallucinations</h2>
+              <p class="card-excerpt">HTTP 200 does not catch AI hallucinations. How to build a 0-token Python output guard backed by Pydantic Ground Truth, Cloud Monitoring metrics, and Golden Dataset CI/CD gates.</p>
+              <div class="card-tags">
+                <span class="tag">AgentOps</span>
+                <span class="tag">LLM Evaluation</span>
+                <span class="tag">Golden Dataset</span>
+                <span class="tag">Google ADK</span>
+                <span class="tag">Cloud Monitoring</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="metric-pill">Guard Overhead: <span>0 tokens · &lt;10ms</span></div>
+              <a class="read-link" href="/articles/ai-hallucination-rate-llm-evaluation/">Read full article →</a>
+            </div>
+          </article>
+
           <!-- Card: AI Agent on Google Cloud Run: Why Default Concurrency=80 Breaks Production -->
           <article class="article-card" data-tags="automation cloud ai-agent" data-modal="modal-google-cloud-run-ai-agent">
             <div class="card-accent" style="background: var(--blue);"></div>
@@ -1226,6 +1250,46 @@
   </div>
 
   <!-- ── MODALS ── -->
+
+  <!-- Modal: AI Hallucination Rate (%): How to Measure and Reduce LLM Hallucinations -->
+  <div class="modal-overlay" id="modal-ai-hallucination-rate-llm-evaluation" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-section-label">AgentOps Blueprint · LLM Observability · Golden Dataset</div>
+          <h2 class="modal-title">AI Hallucination Rate (%): How to Measure and Reduce LLM Hallucinations</h2>
+        </div>
+        <button class="modal-close" onclick="closeModal('modal-ai-hallucination-rate-llm-evaluation')">&#x2715;</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <div class="modal-section-label">Problem</div>
+          <div class="modal-text">
+            <p>AI agents return HTTP 200 OK while quoting wrong prices, inventing map URLs, or ignoring ZERO_RESULTS. Silent output guards hide the failure from monitoring, while synchronous LLM judges double latency and token costs.</p>
+          </div>
+        </div>
+        <div>
+          <div class="modal-section-label">Solution &amp; Architecture</div>
+          <div class="modal-text">
+            <p>Contract-First Pydantic tools save verified facts into session state["ground_truth"], a 0-token Python guard logs every turn (true/false) to Cloud Logging for a live Hallucination Rate (%) chart, and a Golden Dataset (ADK Web + Synthetic User Sim + Vertex AI Groundedness) gates Staging CI/CD.</p>
+          </div>
+          <div class="modal-stack">
+            <span class="stack-chip">AgentOps</span>
+            <span class="stack-chip">Google ADK</span>
+            <span class="stack-chip">Pydantic</span>
+            <span class="stack-chip">Vertex AI Eval</span>
+            <span class="stack-chip">Cloud Monitoring</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;">
+        <div style="display: flex; gap: 10px; width: 100%; justify-content: center; align-items: center; flex-wrap: wrap;">
+          <a class="action-btn dark" href="/articles/ai-hallucination-rate-llm-evaluation/" style="font-size: 0.92rem; padding: 12px 24px; font-weight: 800;">Read full article →</a>
+          <button class="mini-btn" onclick="closeModal('modal-ai-hallucination-rate-llm-evaluation')">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal: AI Agent on Google Cloud Run: Concurrency & Pub/Sub -->
   <div class="modal-overlay" id="modal-google-cloud-run-ai-agent" role="dialog" aria-modal="true">

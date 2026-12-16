@@ -523,6 +523,30 @@
         <!-- Article grid -->
         <div class="articles-grid">
 
+          <!-- Card: KI Halluzinationen messen und vermeiden (DE) -->
+          <article class="article-card" data-tags="ai-agent automation cloud" data-modal="modal-ki-halluzinationen-messen-vermeiden">
+            <div class="card-accent" style="background: var(--coral);"></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-type">AgentOps Blueprint</span>
+                <span class="card-readtime">7 Min. Lesezeit</span>
+              </div>
+              <h2 class="card-title">KI Halluzinationen messen und vermeiden: Hallucination Rate (%) im Betrieb</h2>
+              <p class="card-excerpt">HTTP 200 erkennt keine KI Halluzinationen. Wie ein 0-Token Python Guard mit Pydantic Ground Truth, Cloud Monitoring Metriken und Golden Dataset CI/CD Gates Fehler messbar senkt.</p>
+              <div class="card-tags">
+                <span class="tag">KI Halluzinationen</span>
+                <span class="tag">AgentOps</span>
+                <span class="tag">Golden Dataset</span>
+                <span class="tag">Google ADK</span>
+                <span class="tag">Cloud Monitoring</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="metric-pill">Guard-Overhead: <span>0 Tokens · &lt;10ms</span></div>
+              <a class="read-link" href="/de/artikel/ki-halluzinationen-messen-vermeiden/">Artikel lesen →</a>
+            </div>
+          </article>
+
           <!-- Card: KI-Agent auf Google Cloud Run: Warum Concurrency=80 im Betrieb crasht (DE) -->
           <article class="article-card" data-tags="automation cloud ai-agent" data-modal="modal-google-cloud-run-ki-agent">
             <div class="card-accent" style="background: var(--blue);"></div>
@@ -1029,6 +1053,46 @@
   </div>
 
   <!-- ── MODALS ── -->
+
+  <!-- Modal: KI Halluzinationen messen und vermeiden (DE) -->
+  <div class="modal-overlay" id="modal-ki-halluzinationen-messen-vermeiden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-section-label">AgentOps Blueprint · LLM Observability · Golden Dataset</div>
+          <h2 class="modal-title">KI Halluzinationen messen und vermeiden: Hallucination Rate (%) im Betrieb</h2>
+        </div>
+        <button class="modal-close" onclick="closeModal('modal-ki-halluzinationen-messen-vermeiden')">&#x2715;</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <div class="modal-section-label">Problem</div>
+          <div class="modal-text">
+            <p>KI-Agenten liefern HTTP 200 OK, erfinden aber Preise, URLs oder ignorieren ZERO_RESULTS. Stille Output Guards verstecken den Fehler vor dem Monitoring, während synchrone LLM-Judges Latenz und Kosten verdoppeln.</p>
+          </div>
+        </div>
+        <div>
+          <div class="modal-section-label">Lösung &amp; Architektur</div>
+          <div class="modal-text">
+            <p>Contract-First Pydantic-Tools sichern Fakten in state["ground_truth"], ein 0-Token Python Guard loggt jeden Turn (true/false) für die Live-Hallucination-Rate (%) in Cloud Monitoring, und ein Golden Dataset (ADK Web + Synthetic User Sim + Vertex AI Groundedness) schützt Staging CI/CD.</p>
+          </div>
+          <div class="modal-stack">
+            <span class="stack-chip">KI Halluzinationen</span>
+            <span class="stack-chip">AgentOps</span>
+            <span class="stack-chip">Pydantic</span>
+            <span class="stack-chip">Vertex AI Eval</span>
+            <span class="stack-chip">Cloud Monitoring</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;">
+        <div style="display: flex; gap: 10px; width: 100%; justify-content: center; align-items: center; flex-wrap: wrap;">
+          <a class="action-btn dark" href="/de/artikel/ki-halluzinationen-messen-vermeiden/" style="font-size: 0.92rem; padding: 12px 24px; font-weight: 800;">Artikel lesen →</a>
+          <button class="mini-btn" onclick="closeModal('modal-ki-halluzinationen-messen-vermeiden')">Schließen</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal: KI-Agent auf Google Cloud Run: Concurrency & Pub/Sub (DE) -->
   <div class="modal-overlay" id="modal-google-cloud-run-ki-agent" role="dialog" aria-modal="true">
