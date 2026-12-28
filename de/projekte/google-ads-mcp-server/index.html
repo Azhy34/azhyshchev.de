@@ -44,7 +44,7 @@
       "description": "Google Ads mit KI-Agent verwalten, ohne Budget zu riskieren: MCP Server mit Geschäftsregeln, Gebotsgrenzen, Preflight-Check und Tracing.",
       "inLanguage": "de",
       "image": "https://azhyshchev.de/de/projekte/google-ads-mcp-server/og.png",
-      "dateModified": "2026-10-13",
+      "dateModified": "2026-12-28",
       "author": {
         "@type": "Person",
         "name": "Mikhail Azhyshchev",
@@ -67,7 +67,7 @@
         "@id": "https://azhyshchev.de/#website"
       },
       "inLanguage": "de",
-      "dateModified": "2026-10-13",
+      "dateModified": "2026-12-28",
       "breadcrumb": {
         "@id": "https://azhyshchev.de/de/projekte/google-ads-mcp-server/#breadcrumb"
       }
@@ -300,7 +300,7 @@
             <p>Der offizielle Google Ads MCP Server von Google ist in der aktuellen Version nur lesend. Er bietet drei Tools: <code>list_accessible_customers</code>, <code>search</code> (GAQL) und <code>get_resource_metadata</code>. Laut Google-Dokumentation (Stand 13.10.2026) kann er keine Gebote ändern, keine Kampagnen pausieren und keine neuen Assets anlegen.</p>
             <p>Schreibzugriff heißt, die Mutate-Methoden der Google Ads API direkt aufzurufen. Die API führt aus, was man ihr schickt. Sie kennt keine Objektsperren: Gleichzeitige Änderungen enden in einem <code>CONCURRENT_MODIFICATION_ERROR</code>. Google empfiehlt für sichere Änderungen selbst Testkonten, Validierungsläufe und die Change History.</p>
             <p>Meine Schlussfolgerung: Die Regeln meines Geschäfts gehören in eine Schicht, die ich besitze. Wie weit darf sich ein Gebot bewegen? Welche Suchanfragen sind nie erwünscht? Wie viele Anzeigen dürfen laufen? Auf keine dieser Fragen kann ein allgemeiner Server eine Antwort haben.</p>
-            <p>Das Projekt ist ein eigenes Werkzeug für meinen Etsy-Shop MoonBloom (Kinder-Tapeten, Google-Ads-Kampagnen in DE, AT, ES und FR). Der Code ist privat. Ich zeige deshalb nur kurze Fragmente und keine Repository-Verlinkung.</p>
+            <p>Das Projekt ist ein eigenes Werkzeug für meinen Etsy-Shop MoonBloom (Kinder-Tapeten, Google-Ads-Kampagnen in DE, AT, ES und FR). Die Konfiguration meines Shops ist privat, deshalb zeige ich hier nur kurze Fragmente. Das Werkzeug selbst, ohne die Regeln meines Shops, ist Open Source: <a href="https://github.com/Azhy34/safe-google-ads-mcp" target="_blank" rel="noopener"><strong>Google Ads MCP Server auf GitHub</strong></a>. Sie verbinden es mit Ihrem eigenen Konto und legen Ihre eigenen Grenzen fest.</p>
           </div>
         </div>
 
@@ -672,6 +672,7 @@ if not CEILING_MIN_MICROS &lt;= new_micros &lt;= CEILING_MAX_MICROS:
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <a class="cta-btn" href="https://calendly.com/azhyshchev/30min?utm_source=portfolio&amp;utm_medium=website&amp;utm_campaign=booking&amp;utm_content=google_ads_mcp_server_de" target="_blank" rel="noreferrer">30-Min Gespräch buchen →</a>
+            <a class="cta-btn outline" href="https://github.com/Azhy34/safe-google-ads-mcp" target="_blank" rel="noopener">Code auf GitHub</a>
             <a class="cta-btn outline" href="mailto:azhyshchev@gmail.com">Lieber per E-Mail</a>
             <a class="cta-btn outline" href="/de/projekte/">Alle Projekte</a>
           </div>

@@ -43,7 +43,7 @@
         "headline": "How to Manage Google Ads with an AI Agent: An MCP Server with Business Rules",
         "description": "How to manage Google Ads with an AI agent: an MCP server in Python (FastMCP, 36 tools) that holds the business rules, checks every session and traces every change.",
         "image": "https://azhyshchev.de/projects/ai-ads-management/og.png",
-        "dateModified": "2026-10-13",
+        "dateModified": "2026-12-28",
         "inLanguage": "en",
         "keywords": "google ads mcp server, mcp server, fastmcp, google ads api, custom mcp server, mcp server python, ai agent guardrails, opentelemetry, cloud trace, claude code",
         "mainEntityOfPage": { "@id": "https://azhyshchev.de/projects/ai-ads-management/#webpage" },
@@ -62,7 +62,7 @@
         "name": "AI Agent for Google Ads via MCP Server | Mikhail Azhyshchev",
         "isPartOf": { "@id": "https://azhyshchev.de/#website" },
         "inLanguage": "en",
-        "dateModified": "2026-10-13",
+        "dateModified": "2026-12-28",
         "breadcrumb": { "@id": "https://azhyshchev.de/projects/ai-ads-management/#breadcrumb" }
       },
       {
@@ -272,7 +272,7 @@
           <div class="section-label">Starting point</div>
           <h2 class="section-title">Why not the official Google Ads MCP server</h2>
           <div class="prose">
-            <p>This is my own project, built for my Etsy shop MoonBloom, which sells children's wallpapers and runs Google Ads campaigns in DE, AT, ES and FR. The code is private, so I show short fragments only.</p>
+            <p>This is my own project, built for my Etsy shop MoonBloom, which sells children's wallpapers and runs Google Ads campaigns in DE, AT, ES and FR. The setup of my shop is private, so I show short fragments of it here. The tool itself, without my shop's rules, is open source: <a href="https://github.com/Azhy34/safe-google-ads-mcp" target="_blank" rel="noopener"><strong>Google Ads MCP server on GitHub</strong></a>. You connect it to your own account and set your own limits.</p>
             <p>My first question was whether I needed to build anything. Google's documentation (developers.google.com, checked 2026-10-13) describes its official Google Ads MCP server as read-only in the current release. It has three tools: <code>list_accessible_customers</code>, <code>search</code> for GAQL queries and <code>get_resource_metadata</code>. In Google's words: "It cannot modify bids, pause campaigns, or create new assets."</p>
             <p>Write access therefore means calling the mutate methods of the Google Ads API directly. The API executes what it is sent. It has no object locking, so concurrent edits raise <code>CONCURRENT_MODIFICATION_ERROR</code>. Google itself recommends test accounts, <code>validate_only</code> and Change History for making changes safely.</p>
           </div>
@@ -664,6 +664,7 @@ if not CEILING_MIN_MICROS &lt;= new_micros &lt;= CEILING_MAX_MICROS:
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <a class="cta-btn" href="https://calendly.com/azhyshchev/30min?utm_source=portfolio&amp;utm_medium=website&amp;utm_campaign=booking&amp;utm_content=ai_ads_management_project" target="_blank" rel="noreferrer">Book a 30 min call</a>
+            <a class="cta-btn outline" href="https://github.com/Azhy34/safe-google-ads-mcp" target="_blank" rel="noopener">Code on GitHub</a>
             <a class="cta-btn outline" href="mailto:azhyshchev@gmail.com">Email me</a>
             <a class="cta-btn outline" href="/projects">All projects</a>
           </div>
