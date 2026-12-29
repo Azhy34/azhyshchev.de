@@ -146,8 +146,8 @@ window.CHECKER_I18N = {
                     weak: { title: 'The lock is only remembered for a short time', detail: 'After a few months the browser forgets. An old link can open the unprotected visit again.' }
                 },
                 csp: {
-                    missing: { title: 'Code from other companies can run on your page', detail: 'There is no list of what is allowed. A chat box or an ad can read the form before the message reaches you.' },
-                    weak: { title: 'Outside code is still allowed through', detail: 'A rule exists, but it still lets in code you did not name. That code can read the form.' }
+                    missing: { title: 'Nothing limits which code may run', detail: 'The browser does not limit which scripts this page may load. The check does not show which scripts are there or what they read.' },
+                    weak: { title: 'The code rule has gaps', detail: 'A rule exists, but it does not hold back every script. The check does not show which scripts are there or what they read.' }
                 },
                 framing: {
                     missing: { title: 'Your buttons can sit inside a fake page', detail: 'Someone can show your real page inside theirs and catch the click. The customer thinks they pressed your button. They pressed the other page.' }
@@ -156,11 +156,11 @@ window.CHECKER_I18N = {
                     missing: { title: 'A file can open as live code', detail: 'The browser is allowed to guess. A picture or a download can then run on the page and see the form the customer is filling in.' }
                 },
                 referrer: {
-                    missing: { title: 'The page they were on can follow them out', detail: 'When a customer clicks away, the address can go with them. An offer, a name or a code in that address reaches the next site.' },
+                    missing: { title: 'No own rule for the address on exit', detail: 'Modern browsers do not hand the full page address to another site on their own. Your site has not set a rule of its own.' },
                     weak: { title: 'The full page address is handed to the next site', detail: 'The current rule sends the complete address, offer and all, to every site the customer opens next.' }
                 },
                 permissions: {
-                    missing: { title: 'The page can ask for the camera, the microphone and the location', detail: 'Nothing turns those questions off. A box from another company on your page can ask the customer where they are, or for the camera.' }
+                    missing: { title: 'Camera, microphone and location are not switched off', detail: 'The page can still ask the customer for them. No rule on your site turns this off.' }
                 }
             }
         }
@@ -310,8 +310,8 @@ window.CHECKER_I18N = {
                     weak: { title: 'Das Schloss wird nur kurz gemerkt', detail: 'Nach ein paar Monaten vergisst der Browser es. Ein alter Link kann den ungeschützten Besuch wieder öffnen.' }
                 },
                 csp: {
-                    missing: { title: 'Code von anderen Firmen darf auf Ihrer Seite laufen', detail: 'Es gibt keine Liste, was erlaubt ist. Ein Chat-Fenster oder eine Anzeige kann das Formular lesen, bevor die Nachricht bei Ihnen ankommt.' },
-                    weak: { title: 'Fremder Code kommt trotzdem durch', detail: 'Eine Regel steht da, lässt aber Code durch, den Sie nicht genannt haben. Dieser Code kann das Formular lesen.' }
+                    missing: { title: 'Nichts begrenzt, welcher Code laufen darf', detail: 'Der Browser begrenzt nicht, welche Skripte diese Seite laden darf. Die Prüfung zeigt nicht, welche Skripte vorhanden sind und was sie lesen.' },
+                    weak: { title: 'Die Code-Regel hat Lücken', detail: 'Eine Regel ist vorhanden, hält aber nicht jedes Skript zurück. Die Prüfung zeigt nicht, welche Skripte vorhanden sind und was sie lesen.' }
                 },
                 framing: {
                     missing: { title: 'Ihre Buttons können in einer falschen Seite stecken', detail: 'Jemand kann Ihre echte Seite in seiner eigenen zeigen und den Klick abfangen. Der Kunde meint, er hat Ihren Button gedrückt. Gedrückt hat er die andere Seite.' }
@@ -320,11 +320,11 @@ window.CHECKER_I18N = {
                     missing: { title: 'Eine Datei kann als laufender Code aufgehen', detail: 'Der Browser darf raten. Ein Bild oder ein Download kann dann auf der Seite laufen und dasselbe Formular sehen, das der Kunde gerade ausfüllt.' }
                 },
                 referrer: {
-                    missing: { title: 'Die gesehene Seite kann mit nach draußen gehen', detail: 'Klickt ein Kunde weiter, kann die Adresse mitgehen. Ein Angebot, ein Name oder ein Code in dieser Adresse kommt bei der nächsten Seite an.' },
+                    missing: { title: 'Keine eigene Regel für die Adresse beim Verlassen', detail: 'Moderne Browser geben die vollständige Adresse nicht von selbst an eine andere Seite weiter. Ihre Seite hat dafür keine eigene Regel festgelegt.' },
                     weak: { title: 'Die ganze Seitenadresse geht an die nächste Seite', detail: 'Die jetzige Regel schickt die komplette Adresse, inklusive Angebot, an jede Seite, die der Kunde danach öffnet.' }
                 },
                 permissions: {
-                    missing: { title: 'Die Seite darf nach Kamera, Mikrofon und Standort fragen', detail: 'Nichts schaltet diese Fragen ab. Ein Fenster einer anderen Firma auf Ihrer Seite kann den Kunden nach dem Standort oder nach der Kamera fragen.' }
+                    missing: { title: 'Kamera, Mikrofon und Standort sind nicht abgeschaltet', detail: 'Die Seite kann den Kunden weiterhin danach fragen. Keine Regel Ihrer Website schaltet das ab.' }
                 }
             }
         }

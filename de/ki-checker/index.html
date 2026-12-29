@@ -103,6 +103,14 @@
               "@type": "Answer",
               "text": "Der KI-Checker prüft 8 Punkte: Freigabe für die Suche (noindex, nosnippet), Zugang für Such-Crawler (Googlebot, bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot), Text im HTML, Bilder, Seitenstruktur, strukturierte Daten, Sitemap und Serverantwort. Ergebnis: ein Score von 0 bis 100 mit konkreten Empfehlungen. Die Gewichtung ist unsere eigene. Der Score misst die technische Bereitschaft, nicht die tatsächliche Sichtbarkeit."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "Wie optimiere ich meine Website für KI-Suche?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Beginnen Sie mit drei Punkten: (1) Die Seite darf indexiert und mit Snippet angezeigt werden. (2) Die robots.txt lässt die Such-Crawler zu: Googlebot, bingbot, OAI-SearchBot (ChatGPT-Suche), Claude-SearchBot und PerplexityBot. (3) Haupttext und Bilder stehen direkt im HTML. Eine llms.txt ist optional: Die Google-Suche nutzt sie nicht. Dieser kostenlose Checker prüft alles in wenigen Sekunden."
+            }
           }
         ]
       }
@@ -214,7 +222,7 @@
         <section id="resultsSection" class="results-section hidden">
           <div class="results-header">
             <div class="url-display">
-              <div style="font-size: 0.8rem; font-weight: 800; opacity: 0.6;">ANALYSIERT</div>
+              <div style="font-size: 0.8rem; font-weight: 800; opacity: 0.6;">ANALYSIERTE URL</div>
               <span id="targetUrl" class="url-value"></span>
             </div>
             <div class="score-summary">
@@ -282,7 +290,7 @@
         <!-- TAB 2: SPEED & CORE WEB VITALS -->
         <div id="tabContentSpeed" class="tab-panel hidden">
           <header class="hero-section">
-            <h1 class="hero-title">Kostenloser UX &amp; Speed Checker</h1>
+            <h2 class="hero-title">Kostenloser UX &amp; Speed Checker</h2>
             <p class="hero-subtitle">
               Lädt Ihre Website schnell genug für mobile Nutzer und Google Ads? Kostenloses Echtzeit-Google-Lighthouse-Audit für Largest Contentful Paint (LCP), First Contentful Paint (FCP) und kritische Anforderungsketten. Verhindern Sie Budgetverschwendung durch mobile Absprünge.
             </p>
@@ -392,8 +400,8 @@
 
         <!-- TAB 3: BROWSER SECURITY -->
         <div id="tabContentSecurity" class="tab-panel hidden">
-          <header class="hero-section">
-            <h1 class="hero-title">Kostenloser Sicherheitscheck</h1>
+          <header class="hero-section" id="security">
+            <h2 class="hero-title">Kostenloser Sicherheitscheck</h2>
             <p class="hero-subtitle">
               Sechs Dinge, die ein Kunde nicht sieht, und was sie Sie kosten können. Ein offener erster Besuch, fremder Code auf der Seite, Ihre Buttons in einer falschen Seite. Die Antwort bleibt hier.
             </p>
@@ -439,6 +447,18 @@
               </div>
             </div>
             <p class="method-note">Nur Schutzregeln des Browsers. Keine rechtliche DSGVO-Prüfung und kein Einbruchstest.</p>
+          </section>
+
+          <section class="info-notes">
+              <h2 class="info-notes-title">Was die Prüfung ansieht</h2>
+              <ul>
+                  <li>Das Schloss: Soll der Browser Ihre Seite dauerhaft verschlüsselt öffnen?</li>
+                  <li>Erlaubter Code: Gibt es eine Regel, welche Skripte laufen dürfen?</li>
+                  <li>Einbetten: Kann eine andere Seite Ihre Website in ihrer eigenen zeigen?</li>
+                  <li>Dateitypen: Darf der Browser raten, was eine Datei ist?</li>
+                  <li>Adresse beim Verlassen: Legt Ihre Seite selbst fest, was die nächste Seite sieht?</li>
+                  <li>Kamera, Mikrofon, Standort: Schaltet Ihre Seite ab, was sie nicht braucht?</li>
+              </ul>
           </section>
         </div>
 
@@ -524,6 +544,11 @@
               <div class="faq-q">Was prüft der kostenlose KI-SEO-Checker?</div>
               <div class="faq-a">Der KI-Checker prüft 8 Punkte: Freigabe für die Suche (noindex, nosnippet), Zugang für Such-Crawler (Googlebot, bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot), Text im HTML, Bilder, Seitenstruktur, strukturierte Daten, Sitemap und Serverantwort. Ergebnis: ein Score von 0 bis 100 mit konkreten Empfehlungen. Die Gewichtung ist unsere eigene. Der Score misst die technische Bereitschaft, nicht die tatsächliche Sichtbarkeit.</div>
             </div>
+
+            <div class="faq-item">
+              <div class="faq-q">Wie optimiere ich meine Website für KI-Suche?</div>
+              <div class="faq-a">Beginnen Sie mit drei Punkten: (1) Die Seite darf indexiert und mit Snippet angezeigt werden. (2) Die robots.txt lässt die Such-Crawler zu: Googlebot, bingbot, OAI-SearchBot (ChatGPT-Suche), Claude-SearchBot und PerplexityBot. (3) Haupttext und Bilder stehen direkt im HTML. Eine llms.txt ist optional: Die Google-Suche nutzt sie nicht. Dieser kostenlose Checker prüft alles in wenigen Sekunden.</div>
+            </div>
           </div>
         </article>
       </div>
@@ -568,7 +593,7 @@
     <a href="/datenschutz#cookie-settings">Cookie-Einstellungen</a>
   </footer>
 
-  <script src="../../ai-checker/i18n.js?v=6"></script>
+  <script src="../../ai-checker/i18n.js?v=7"></script>
   <script src="../../ai-checker/script.js?v=5"></script>
   <script src="/js/nav.js" defer fetchpriority="low"></script>
   <script src="/js/chat-widget.js" data-token="3530a5f865dcb0cc6489f5999cb0bfcb" defer></script>
