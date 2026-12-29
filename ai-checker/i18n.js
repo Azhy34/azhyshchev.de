@@ -138,9 +138,8 @@ window.CHECKER_I18N = {
             gapsTitle: 'What is missing',
             allGoodTitle: 'These protections are in place',
             allGood: 'Forced HTTPS, the script rule, framing protection, file types, the referrer and device permissions are set.',
-            gradeUnavailable: 'Mozilla did not return a letter this time. The missing items below still come from the response headers.',
-            mozillaBelow: 'The Mozilla letter is below A. The full report lists anything else that failed.',
-            reportLink: 'Full Mozilla report',
+            gradeUnavailable: 'No letter this time. The missing items below still come from the site itself.',
+            mozillaBelow: 'The letter is below A. The list below is what to fix.',
             checks: {
                 hsts: {
                     missing: { title: 'No forced HTTPS', detail: 'Visitors can still open the site over an unprotected connection.' },
@@ -303,9 +302,8 @@ window.CHECKER_I18N = {
             gapsTitle: 'Was fehlt',
             allGoodTitle: 'Diese Schutzregeln stehen',
             allGood: 'Erzwungenes HTTPS, die Skript-Regel, der Einbau-Schutz, der Dateityp, die Herkunftsadresse und die Gerätefreigaben sind gesetzt.',
-            gradeUnavailable: 'Mozilla hat diesmal keine Note geliefert. Die fehlenden Punkte unten stammen trotzdem aus den Antwort-Headern.',
-            mozillaBelow: 'Die Mozilla-Note liegt unter A. Der vollständige Bericht zeigt, was sonst noch fehlt.',
-            reportLink: 'Vollständiger Mozilla-Bericht',
+            gradeUnavailable: 'Diesmal keine Note. Die fehlenden Punkte unten stammen trotzdem von der Website selbst.',
+            mozillaBelow: 'Die Note liegt unter A. Die Liste unten ist das, was zu richten ist.',
             checks: {
                 hsts: {
                     missing: { title: 'Kein erzwungenes HTTPS', detail: 'Besucher können die Seite noch über eine ungeschützte Verbindung öffnen.' },

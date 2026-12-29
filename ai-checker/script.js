@@ -252,16 +252,12 @@ document.addEventListener('DOMContentLoaded', () => {
         'F': 12
     };
 
-    function mozillaReportUrl(data) {
-        const fallback = 'https://developer.mozilla.org/en-US/observatory/analyze?host=' + encodeURIComponent(data.host || '');
-        try {
-            const parsed = new URL(data.details_url || '');
-            const host = parsed.hostname;
-            if (parsed.protocol === 'https:' && (host === 'developer.mozilla.org' || host.endsWith('.mozilla.org') || host.endsWith('.mozilla.net'))) {
-                return data.details_url;
-            }
-        } catch (e) { /* keep the fallback */ }
-        return fallback;
+    function securityBadge(data) {
+        const grade = data.grade || '';
+        if (grade === 'A+' || grade === 'A' || grade === 'A-') return 'Optimal';
+        if (grade === 'B+' || grade === 'B' || grade === 'B-') return 'Needs Improvement';
+        if (grade) return 'Critical';
+        return data.verdict || '';
     }
 
     function handleSecurityAnalyze() {
@@ -315,9 +311,10 @@ document.addEventListener('DOMContentLoaded', () => {
             'Needs Improvement': t.verdicts.needsImprovement,
             'Critical': t.verdicts.critical
         };
+        const shownVerdict = securityBadge(data);
         const badge = document.getElementById('securityVerdictBadge');
         if (badge) {
-            badge.textContent = verdictLabels[data.verdict] || data.verdict || '';
+            badge.textContent = verdictLabels[shownVerdict] || shownVerdict || '';
             badge.className = 'verdict-badge ' + (data.grade ? getBgClass(width) : 'bg-mid');
         }
         const bar = document.getElementById('securityProgressBar');
@@ -364,14 +361,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        const report = document.getElementById('securityDetailsLink');
-        if (report) {
-            report.href = mozillaReportUrl(data);
-            report.textContent = copy.reportLink || report.textContent;
-        }
-
         const cta = document.getElementById('securityCtaBlock');
-        if (cta) cta.classList.toggle('hidden', data.verdict === 'Optimal');
+        if (cta) cta.classList.toggle('hidden', shownVerdict === 'Optimal' && !(data.gaps || []).length);
 
         if (securityResultsSection) {
             securityResultsSection.classList.remove('hidden');
