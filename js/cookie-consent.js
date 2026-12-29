@@ -75,6 +75,7 @@
       '</div>',
     ].join('');
 
+    translate(modal);
     document.body.appendChild(modal);
 
     document.getElementById('cc-modal-accept').addEventListener('click', function () {
@@ -82,6 +83,31 @@
       if (chk && chk.checked) { accept(); } else { decline(); }
     });
     document.getElementById('cc-modal-decline').addEventListener('click', decline);
+  }
+
+  var EN = document.documentElement.lang.indexOf('en') === 0;
+  var TEXT_EN = {
+    'Cookie-Einstellungen': 'Cookie settings',
+    'Hilft uns zu verstehen, wie Besucher die Website nutzen. Keine personenbezogenen Daten.': 'Helps us understand how visitors use the website. No personal data.',
+    'IMMER AN': 'ALWAYS ON',
+    'Notwendig': 'Necessary',
+    'Technisch erforderlich für den Betrieb der Website.': 'Technically required to run the website.',
+    'Ablehnen': 'Decline',
+    'Speichern': 'Save',
+    'Cookies für Analyse.': 'Cookies for analytics.',
+    'Datenschutz': 'Privacy',
+    'Einstellungen': 'Settings',
+    'Akzeptieren': 'Accept'
+  };
+
+  function translate(root) {
+    if (!EN) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var node;
+    while ((node = walker.nextNode())) {
+      var key = node.nodeValue.replace('🍪', '').trim();
+      if (TEXT_EN[key]) node.nodeValue = node.nodeValue.replace(key, TEXT_EN[key]);
+    }
   }
 
   function injectStyles() {
@@ -96,7 +122,7 @@
       '}',
       '#cc-banner .cc-text{font-size:0.72rem;font-weight:600;line-height:1.4;flex:1;min-width:180px;}',
       '#cc-banner .cc-text a{color:#f5c84b;text-underline-offset:3px;}',
-      '#cc-banner .cc-btns{display:flex;gap:8px;align-items:center;flex-shrink:0;}',
+      '#cc-banner .cc-btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}',
       '.cc-btn{',
       '  font-family:"JetBrains Mono",monospace;font-weight:800;font-size:0.72rem;',
       '  padding:6px 12px;border:2px solid;cursor:pointer;',
@@ -176,6 +202,7 @@
       '</div>',
     ].join('');
 
+    translate(banner);
     document.body.appendChild(banner);
 
     document.getElementById('cc-accept-btn').addEventListener('click', accept);

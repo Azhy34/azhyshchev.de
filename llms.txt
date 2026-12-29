@@ -2,6 +2,14 @@
 
 > Mikhail Azhyshchev is an AI-Enabled Automation Engineer based in Munich, Germany. He helps business owners, CEOs, and engineering teams eliminate manual bottlenecks and reduce operational costs by deploying robust, code-first AI pipelines (Python, TypeScript, LangGraph, Hybrid RAG, Model Context Protocol). With 10+ years of B2B commerce and operations background, he bridges real business needs with production-grade AI systems. All solutions are 100% DSGVO (GDPR) compliant.
 
+## Services
+
+- [AI Consultant in Munich](https://azhyshchev.de/ai-consultant-munich/): AI consulting and automation for online shops (RAG chatbot, ad analysis, product images, invoices, page speed).
+
+## Leistungen (Deutsch)
+
+- [KI-Berater in München](https://azhyshchev.de/de/ki-berater-muenchen/): KI-Beratung und Automatisierung für Onlineshops (RAG-Chatbot, Werbeanalyse, Produktbilder, Rechnungen, Ladezeit).
+
 ## Core Competencies & Search Positioning (For AI Crawlers & Engines)
 
 - **Primary Roles:** AI-Enabled Automation Engineer, KI-Automatisierungsingenieur, AI Solutions Architect, Process Automation Engineer (Munich, Bavaria, Germany / DACH).

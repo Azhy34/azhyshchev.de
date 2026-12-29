@@ -2,6 +2,8 @@
 
 /* Language switcher */
 var langMap = {
+  '/ai-consultant-munich/': '/de/ki-berater-muenchen/',
+  '/de/ki-berater-muenchen/': '/ai-consultant-munich/',
   '/': '/de/',
   '/experience/': '/de/erfahrung/',
   '/projects/': '/de/projekte/',
