@@ -135,32 +135,32 @@ window.CHECKER_I18N = {
             pills: { good: 'Good', needs_improvement: 'Needs Work', poor: 'Poor' }
         },
         security: {
-            gapsTitle: 'What is missing',
-            allGoodTitle: 'These protections are in place',
-            allGood: 'Forced HTTPS, the script rule, framing protection, file types, the referrer and device permissions are set.',
-            gradeUnavailable: 'No letter this time. The missing items below still come from the site itself.',
-            mozillaBelow: 'The letter is below A. The list below is what to fix.',
+            gapsTitle: 'What can happen',
+            allGoodTitle: 'Nothing in this list is open',
+            allGood: 'The lock stays on, outside code is limited, and the page cannot be wrapped in a fake page. Files, the leaving address, the camera and the location are closed too.',
+            gradeUnavailable: 'No letter this time. The list below still comes from the site itself.',
+            mozillaBelow: 'The letter is below A. The list is what to fix.',
             checks: {
                 hsts: {
-                    missing: { title: 'No forced HTTPS', detail: 'Visitors can still open the site over an unprotected connection.' },
-                    weak: { title: 'Forced HTTPS expires too soon', detail: 'The rule should last at least half a year.' }
+                    missing: { title: 'The lock is not remembered', detail: 'The site can open with a lock today. The browser is not told to keep it. On cafe wifi, the first visit from an old link can go out in the open, and a name or phone number in that visit can be read.' },
+                    weak: { title: 'The lock is only remembered for a short time', detail: 'After a few months the browser forgets. An old link can open the unprotected visit again.' }
                 },
                 csp: {
-                    missing: { title: 'No rule for scripts', detail: 'The browser will load scripts from anywhere. A content rule tells it which sources are allowed.' },
-                    weak: { title: 'The script rule is too open', detail: 'It still allows unsafe inline scripts or every source.' }
+                    missing: { title: 'Code from other companies can run on your page', detail: 'There is no list of what is allowed. A chat box or an ad can read the form before the message reaches you.' },
+                    weak: { title: 'Outside code is still allowed through', detail: 'A rule exists, but it still lets in code you did not name. That code can read the form.' }
                 },
                 framing: {
-                    missing: { title: 'The page can be embedded in a foreign site', detail: 'Someone can show your page inside a hidden frame and catch clicks meant for you.' }
+                    missing: { title: 'Your buttons can sit inside a fake page', detail: 'Someone can show your real page inside theirs and catch the click. The customer thinks they pressed your button. They pressed the other page.' }
                 },
                 nosniff: {
-                    missing: { title: 'File type is not locked', detail: 'The browser should only treat a file as the type the server declares.' }
+                    missing: { title: 'A file can open as live code', detail: 'The browser is allowed to guess. A picture or a download can then run on the page and see the form the customer is filling in.' }
                 },
                 referrer: {
-                    missing: { title: 'No rule for the address you send along', detail: 'When a visitor leaves, the full address of your page can travel with them.' },
-                    weak: { title: 'The full address is sent along', detail: 'The current rule forwards the complete page address to other sites.' }
+                    missing: { title: 'The page they were on can follow them out', detail: 'When a customer clicks away, the address can go with them. An offer, a name or a code in that address reaches the next site.' },
+                    weak: { title: 'The full page address is handed to the next site', detail: 'The current rule sends the complete address, offer and all, to every site the customer opens next.' }
                 },
                 permissions: {
-                    missing: { title: 'No rule for camera, microphone and location', detail: 'A permissions rule turns off device features the page does not need.' }
+                    missing: { title: 'The page can ask for the camera, the microphone and the location', detail: 'Nothing turns those questions off. A box from another company on your page can ask the customer where they are, or for the camera.' }
                 }
             }
         }
@@ -299,32 +299,32 @@ window.CHECKER_I18N = {
             pills: { good: 'Gut', needs_improvement: 'Verbessern', poor: 'Kritisch' }
         },
         security: {
-            gapsTitle: 'Was fehlt',
-            allGoodTitle: 'Diese Schutzregeln stehen',
-            allGood: 'Erzwungenes HTTPS, die Skript-Regel, der Einbau-Schutz, der Dateityp, die Herkunftsadresse und die Gerätefreigaben sind gesetzt.',
-            gradeUnavailable: 'Diesmal keine Note. Die fehlenden Punkte unten stammen trotzdem von der Website selbst.',
-            mozillaBelow: 'Die Note liegt unter A. Die Liste unten ist das, was zu richten ist.',
+            gapsTitle: 'Was passieren kann',
+            allGoodTitle: 'Hier ist nichts offen',
+            allGood: 'Das Schloss bleibt an, fremder Code ist begrenzt, und die Seite lässt sich nicht in eine falsche Seite packen. Dateien, die Adresse beim Verlassen, Kamera und Standort sind ebenfalls zu.',
+            gradeUnavailable: 'Diesmal keine Note. Die Liste unten stammt trotzdem von der Website selbst.',
+            mozillaBelow: 'Die Note liegt unter A. Die Liste ist das, was zu richten ist.',
             checks: {
                 hsts: {
-                    missing: { title: 'Kein erzwungenes HTTPS', detail: 'Besucher können die Seite noch über eine ungeschützte Verbindung öffnen.' },
-                    weak: { title: 'Erzwungenes HTTPS läuft zu kurz', detail: 'Die Regel sollte mindestens ein halbes Jahr gelten.' }
+                    missing: { title: 'Das Schloss wird nicht gemerkt', detail: 'Die Seite kann heute mit Schloss öffnen. Der Browser bekommt nicht gesagt, dass er es behalten soll. Im Café-WLAN kann der erste Klick über einen alten Link offen rausgehen, und ein Name oder eine Telefonnummer in diesem Besuch kann mitgelesen werden.' },
+                    weak: { title: 'Das Schloss wird nur kurz gemerkt', detail: 'Nach ein paar Monaten vergisst der Browser es. Ein alter Link kann den ungeschützten Besuch wieder öffnen.' }
                 },
                 csp: {
-                    missing: { title: 'Keine Regel für Skripte', detail: 'Der Browser lädt Skripte von überall. Eine Regel sagt ihm, welche Quellen erlaubt sind.' },
-                    weak: { title: 'Die Skript-Regel ist zu offen', detail: 'Sie erlaubt weiterhin unsichere Skripte oder jede Quelle.' }
+                    missing: { title: 'Code von anderen Firmen darf auf Ihrer Seite laufen', detail: 'Es gibt keine Liste, was erlaubt ist. Ein Chat-Fenster oder eine Anzeige kann das Formular lesen, bevor die Nachricht bei Ihnen ankommt.' },
+                    weak: { title: 'Fremder Code kommt trotzdem durch', detail: 'Eine Regel steht da, lässt aber Code durch, den Sie nicht genannt haben. Dieser Code kann das Formular lesen.' }
                 },
                 framing: {
-                    missing: { title: 'Die Seite lässt sich in eine fremde Seite einbauen', detail: 'Jemand kann Ihre Seite in einem versteckten Rahmen zeigen und Klicks abfangen.' }
+                    missing: { title: 'Ihre Buttons können in einer falschen Seite stecken', detail: 'Jemand kann Ihre echte Seite in seiner eigenen zeigen und den Klick abfangen. Der Kunde meint, er hat Ihren Button gedrückt. Gedrückt hat er die andere Seite.' }
                 },
                 nosniff: {
-                    missing: { title: 'Der Dateityp ist nicht festgelegt', detail: 'Der Browser soll eine Datei nur so lesen, wie der Server sie auszeichnet.' }
+                    missing: { title: 'Eine Datei kann als laufender Code aufgehen', detail: 'Der Browser darf raten. Ein Bild oder ein Download kann dann auf der Seite laufen und dasselbe Formular sehen, das der Kunde gerade ausfüllt.' }
                 },
                 referrer: {
-                    missing: { title: 'Keine Regel für die mitgeschickte Adresse', detail: 'Beim Wechsel auf eine andere Seite kann die volle Adresse Ihrer Seite mitgehen.' },
-                    weak: { title: 'Die volle Adresse wird mitgeschickt', detail: 'Die aktuelle Regel gibt den kompletten Seitenpfad an fremde Seiten weiter.' }
+                    missing: { title: 'Die gesehene Seite kann mit nach draußen gehen', detail: 'Klickt ein Kunde weiter, kann die Adresse mitgehen. Ein Angebot, ein Name oder ein Code in dieser Adresse kommt bei der nächsten Seite an.' },
+                    weak: { title: 'Die ganze Seitenadresse geht an die nächste Seite', detail: 'Die jetzige Regel schickt die komplette Adresse, inklusive Angebot, an jede Seite, die der Kunde danach öffnet.' }
                 },
                 permissions: {
-                    missing: { title: 'Keine Regel für Kamera, Mikrofon und Standort', detail: 'Eine Freigabe-Regel schaltet Gerätefunktionen ab, die die Seite nicht braucht.' }
+                    missing: { title: 'Die Seite darf nach Kamera, Mikrofon und Standort fragen', detail: 'Nichts schaltet diese Fragen ab. Ein Fenster einer anderen Firma auf Ihrer Seite kann den Kunden nach dem Standort oder nach der Kamera fragen.' }
                 }
             }
         }
