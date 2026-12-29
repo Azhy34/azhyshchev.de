@@ -301,6 +301,12 @@ body {
   transition: transform 0.1s, box-shadow 0.1s;
 }
 
+@media (max-width: 600px) {
+  .inline-cta-btn {
+    white-space: normal;
+  }
+}
+
 .inline-cta-btn:hover {
   transform: translate(-2px, -2px);
   box-shadow: 5px 5px 0 var(--yellow);
