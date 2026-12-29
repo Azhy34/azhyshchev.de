@@ -332,6 +332,41 @@ body {
   margin-bottom: 20px;
 }
 
+.cta-title {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+.method-note {
+  margin-top: 20px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.info-notes {
+  border: 3px solid var(--black);
+  background: var(--white);
+  padding: 18px 20px;
+  margin-top: 24px;
+  overflow-wrap: anywhere;
+}
+
+.info-notes-title {
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.info-notes ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.check-detail {
+  overflow-wrap: anywhere;
+}
+
 .csr-explainer {
   border: 3px solid var(--black);
   background: #fff3cd;
