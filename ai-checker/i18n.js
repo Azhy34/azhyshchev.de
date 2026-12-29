@@ -133,6 +133,37 @@ window.CHECKER_I18N = {
             warnChainsText: 'Warning: Render-blocking chains found, delaying initial render by {ms}ms. Unoptimized web fonts or cascading stylesheets block mobile users.',
             noOpps: 'Great job! No major render-blocking bottlenecks detected by Lighthouse.',
             pills: { good: 'Good', needs_improvement: 'Needs Work', poor: 'Poor' }
+        },
+        security: {
+            gapsTitle: 'What is missing',
+            allGoodTitle: 'These protections are in place',
+            allGood: 'Forced HTTPS, the script rule, framing protection, file types, the referrer and device permissions are set.',
+            gradeUnavailable: 'Mozilla did not return a letter this time. The missing items below still come from the response headers.',
+            mozillaBelow: 'The Mozilla letter is below A. The full report lists anything else that failed.',
+            reportLink: 'Full Mozilla report',
+            checks: {
+                hsts: {
+                    missing: { title: 'No forced HTTPS', detail: 'Visitors can still open the site over an unprotected connection.' },
+                    weak: { title: 'Forced HTTPS expires too soon', detail: 'The rule should last at least half a year.' }
+                },
+                csp: {
+                    missing: { title: 'No rule for scripts', detail: 'The browser will load scripts from anywhere. A content rule tells it which sources are allowed.' },
+                    weak: { title: 'The script rule is too open', detail: 'It still allows unsafe inline scripts or every source.' }
+                },
+                framing: {
+                    missing: { title: 'The page can be embedded in a foreign site', detail: 'Someone can show your page inside a hidden frame and catch clicks meant for you.' }
+                },
+                nosniff: {
+                    missing: { title: 'File type is not locked', detail: 'The browser should only treat a file as the type the server declares.' }
+                },
+                referrer: {
+                    missing: { title: 'No rule for the address you send along', detail: 'When a visitor leaves, the full address of your page can travel with them.' },
+                    weak: { title: 'The full address is sent along', detail: 'The current rule forwards the complete page address to other sites.' }
+                },
+                permissions: {
+                    missing: { title: 'No rule for camera, microphone and location', detail: 'A permissions rule turns off device features the page does not need.' }
+                }
+            }
         }
     },
     de: {
@@ -267,6 +298,37 @@ window.CHECKER_I18N = {
             warnChainsText: 'Warnung: Blockierende Anfrageketten verzögern die Anzeige um {ms}ms. Externe Google Fonts oder kaskadierende Stylesheets blockieren mobile Nutzer.',
             noOpps: 'Hervorragend! Keine größeren Render-Engpässe von Lighthouse festgestellt.',
             pills: { good: 'Gut', needs_improvement: 'Verbessern', poor: 'Kritisch' }
+        },
+        security: {
+            gapsTitle: 'Was fehlt',
+            allGoodTitle: 'Diese Schutzregeln stehen',
+            allGood: 'Erzwungenes HTTPS, die Skript-Regel, der Einbau-Schutz, der Dateityp, die Herkunftsadresse und die Gerätefreigaben sind gesetzt.',
+            gradeUnavailable: 'Mozilla hat diesmal keine Note geliefert. Die fehlenden Punkte unten stammen trotzdem aus den Antwort-Headern.',
+            mozillaBelow: 'Die Mozilla-Note liegt unter A. Der vollständige Bericht zeigt, was sonst noch fehlt.',
+            reportLink: 'Vollständiger Mozilla-Bericht',
+            checks: {
+                hsts: {
+                    missing: { title: 'Kein erzwungenes HTTPS', detail: 'Besucher können die Seite noch über eine ungeschützte Verbindung öffnen.' },
+                    weak: { title: 'Erzwungenes HTTPS läuft zu kurz', detail: 'Die Regel sollte mindestens ein halbes Jahr gelten.' }
+                },
+                csp: {
+                    missing: { title: 'Keine Regel für Skripte', detail: 'Der Browser lädt Skripte von überall. Eine Regel sagt ihm, welche Quellen erlaubt sind.' },
+                    weak: { title: 'Die Skript-Regel ist zu offen', detail: 'Sie erlaubt weiterhin unsichere Skripte oder jede Quelle.' }
+                },
+                framing: {
+                    missing: { title: 'Die Seite lässt sich in eine fremde Seite einbauen', detail: 'Jemand kann Ihre Seite in einem versteckten Rahmen zeigen und Klicks abfangen.' }
+                },
+                nosniff: {
+                    missing: { title: 'Der Dateityp ist nicht festgelegt', detail: 'Der Browser soll eine Datei nur so lesen, wie der Server sie auszeichnet.' }
+                },
+                referrer: {
+                    missing: { title: 'Keine Regel für die mitgeschickte Adresse', detail: 'Beim Wechsel auf eine andere Seite kann die volle Adresse Ihrer Seite mitgehen.' },
+                    weak: { title: 'Die volle Adresse wird mitgeschickt', detail: 'Die aktuelle Regel gibt den kompletten Seitenpfad an fremde Seiten weiter.' }
+                },
+                permissions: {
+                    missing: { title: 'Keine Regel für Kamera, Mikrofon und Standort', detail: 'Eine Freigabe-Regel schaltet Gerätefunktionen ab, die die Seite nicht braucht.' }
+                }
+            }
         }
     }
 };

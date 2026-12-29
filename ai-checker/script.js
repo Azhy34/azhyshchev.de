@@ -9,8 +9,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Tab Elements
     const tabBtnAI = document.getElementById('tabBtnAI');
     const tabBtnSpeed = document.getElementById('tabBtnSpeed');
+    const tabBtnSecurity = document.getElementById('tabBtnSecurity');
     const tabContentAI = document.getElementById('tabContentAI');
     const tabContentSpeed = document.getElementById('tabContentSpeed');
+    const tabContentSecurity = document.getElementById('tabContentSecurity');
 
     // Speed Checker Elements
     const speedUrlInput = document.getElementById('speedUrlInput');
@@ -18,6 +20,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const speedResultsSection = document.getElementById('speedResultsSection');
     const speedLoadingSection = document.getElementById('speedLoadingSection');
     const speedErrorMessage = document.getElementById('speedErrorMessage');
+
+    const securityUrlInput = document.getElementById('securityUrlInput');
+    const securityAnalyzeBtn = document.getElementById('securityAnalyzeBtn');
+    const securityResultsSection = document.getElementById('securityResultsSection');
+    const securityLoadingSection = document.getElementById('securityLoadingSection');
+    const securityErrorMessage = document.getElementById('securityErrorMessage');
     
     // API Config (Google Cloud Run europe-west3 Frankfurt)
     const API_BASE_URL = 'https://ai-readiness-api-377331886416.europe-west3.run.app'; 
@@ -84,31 +92,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Tab Switching Logic
     function switchTab(tab) {
-        if (tab === 'speed') {
-            if (tabBtnAI) tabBtnAI.classList.remove('active');
-            if (tabBtnSpeed) tabBtnSpeed.classList.add('active');
-            if (tabContentAI) tabContentAI.classList.add('hidden');
-            if (tabContentSpeed) tabContentSpeed.classList.remove('hidden');
-            if (urlInput && speedUrlInput && urlInput.value && !speedUrlInput.value) {
-                speedUrlInput.value = urlInput.value;
+        const buttons = { ai: tabBtnAI, speed: tabBtnSpeed, security: tabBtnSecurity };
+        const panels = { ai: tabContentAI, speed: tabContentSpeed, security: tabContentSecurity };
+        const inputs = [urlInput, speedUrlInput, securityUrlInput];
+        Object.keys(buttons).forEach(function (name) {
+            if (buttons[name]) {
+                buttons[name].classList.toggle('active', name === tab);
+                buttons[name].setAttribute('aria-selected', name === tab ? 'true' : 'false');
             }
-        } else {
-            if (tabBtnSpeed) tabBtnSpeed.classList.remove('active');
-            if (tabBtnAI) tabBtnAI.classList.add('active');
-            if (tabContentSpeed) tabContentSpeed.classList.add('hidden');
-            if (tabContentAI) tabContentAI.classList.remove('hidden');
-            if (urlInput && speedUrlInput && speedUrlInput.value && !urlInput.value) {
-                urlInput.value = speedUrlInput.value;
-            }
+            if (panels[name]) panels[name].classList.toggle('hidden', name !== tab);
+        });
+        const target = tab === 'speed' ? speedUrlInput : tab === 'security' ? securityUrlInput : urlInput;
+        if (target && !target.value) {
+            const donor = inputs.find(function (el) { return el && el !== target && el.value; });
+            if (donor) target.value = donor.value;
         }
     }
 
     if (tabBtnAI) tabBtnAI.addEventListener('click', () => switchTab('ai'));
     if (tabBtnSpeed) tabBtnSpeed.addEventListener('click', () => switchTab('speed'));
+    if (tabBtnSecurity) tabBtnSecurity.addEventListener('click', () => switchTab('security'));
 
-    // Auto-switch tab if URL contains ?tab=speed or #speed
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('tab') === 'speed' || window.location.hash === '#speed') {
+    if (urlParams.get('tab') === 'security' || window.location.hash === '#security') {
+        switchTab('security');
+    } else if (urlParams.get('tab') === 'speed' || window.location.hash === '#speed') {
         switchTab('speed');
     }
 
@@ -234,6 +242,151 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (speedResultsSection) speedResultsSection.classList.remove('hidden');
+    }
+
+    const SECURITY_GRADE_WIDTH = {
+        'A+': 100, 'A': 96, 'A-': 90,
+        'B+': 84, 'B': 78, 'B-': 70,
+        'C+': 64, 'C': 55, 'C-': 48,
+        'D+': 42, 'D': 35, 'D-': 28,
+        'F': 12
+    };
+
+    function mozillaReportUrl(data) {
+        const fallback = 'https://developer.mozilla.org/en-US/observatory/analyze?host=' + encodeURIComponent(data.host || '');
+        try {
+            const parsed = new URL(data.details_url || '');
+            const host = parsed.hostname;
+            if (parsed.protocol === 'https:' && (host === 'developer.mozilla.org' || host.endsWith('.mozilla.org') || host.endsWith('.mozilla.net'))) {
+                return data.details_url;
+            }
+        } catch (e) { /* keep the fallback */ }
+        return fallback;
+    }
+
+    function handleSecurityAnalyze() {
+        if (!securityUrlInput) return;
+        let url = securityUrlInput.value.trim();
+        if (!url) {
+            showSecurityError(t.enterValidUrl);
+            return;
+        }
+        if (!url.startsWith('http://') && !url.startsWith('https://')) {
+            url = 'https://' + url;
+            securityUrlInput.value = url;
+        }
+        if (securityErrorMessage) securityErrorMessage.classList.add('hidden');
+        if (securityResultsSection) securityResultsSection.classList.add('hidden');
+        if (securityLoadingSection) securityLoadingSection.classList.remove('hidden');
+        if (securityAnalyzeBtn) securityAnalyzeBtn.disabled = true;
+        const query = new URLSearchParams({ url: url, lang: currentLang });
+        fetch(`${API_BASE_URL}/api/security?${query.toString()}`)
+            .then(function (response) { return response.json().then(function (data) { return { ok: response.ok, data: data }; }); })
+            .then(function (result) {
+                if (!result.ok) throw new Error(localizeError(result.data && result.data.detail));
+                displaySecurityResults(result.data);
+            })
+            .catch(function (err) {
+                showSecurityError(err.message || t.genericFailed);
+            })
+            .finally(function () {
+                if (securityLoadingSection) securityLoadingSection.classList.add('hidden');
+                if (securityAnalyzeBtn) securityAnalyzeBtn.disabled = false;
+            });
+    }
+
+    function showSecurityError(msg) {
+        if (!securityErrorMessage) return;
+        securityErrorMessage.textContent = msg;
+        securityErrorMessage.classList.remove('hidden');
+    }
+
+    function displaySecurityResults(data) {
+        const copy = t.security || {};
+        const grade = data.grade || '–';
+        const width = SECURITY_GRADE_WIDTH[data.grade] || 0;
+        const gradeEl = document.getElementById('securityGradeValue');
+        if (gradeEl) {
+            gradeEl.textContent = grade;
+            gradeEl.className = 'score-num ' + (data.grade ? getTotalScoreClass(width) : '');
+        }
+        const verdictLabels = {
+            'Optimal': t.verdicts.optimal,
+            'Needs Improvement': t.verdicts.needsImprovement,
+            'Critical': t.verdicts.critical
+        };
+        const badge = document.getElementById('securityVerdictBadge');
+        if (badge) {
+            badge.textContent = verdictLabels[data.verdict] || data.verdict || '';
+            badge.className = 'verdict-badge ' + (data.grade ? getBgClass(width) : 'bg-mid');
+        }
+        const bar = document.getElementById('securityProgressBar');
+        if (bar) {
+            bar.style.width = width + '%';
+            bar.className = 'progress-bar ' + (data.grade ? getBgClass(width) : 'bg-mid');
+        }
+        const target = document.getElementById('securityTargetUrl');
+        if (target) target.textContent = data.url || '';
+
+        const note = document.getElementById('securityGradeNote');
+        if (note) {
+            if (!data.grade) note.textContent = copy.gradeUnavailable || '';
+            else if (data.verdict && data.verdict !== 'Optimal' && !(data.gaps || []).length) note.textContent = copy.mozillaBelow || '';
+            else note.textContent = '';
+        }
+
+        const title = document.getElementById('securityGapsTitle');
+        const list = document.getElementById('securityGapsList');
+        const gaps = data.gaps || [];
+        if (title) title.textContent = gaps.length ? (copy.gapsTitle || '') : (copy.allGoodTitle || '');
+        if (list) {
+            list.innerHTML = '';
+            if (!gaps.length) {
+                const row = document.createElement('div');
+                row.className = 'security-gap-detail';
+                row.textContent = copy.allGood || '';
+                list.appendChild(row);
+            } else {
+                gaps.forEach(function (gap) {
+                    const text = ((copy.checks || {})[gap.id] || {})[gap.status] || {};
+                    const row = document.createElement('div');
+                    row.className = 'security-gap';
+                    const name = document.createElement('div');
+                    name.className = 'security-gap-title';
+                    name.textContent = text.title || gap.id;
+                    const detail = document.createElement('div');
+                    detail.className = 'security-gap-detail';
+                    detail.textContent = text.detail || '';
+                    row.appendChild(name);
+                    row.appendChild(detail);
+                    list.appendChild(row);
+                });
+            }
+        }
+
+        const report = document.getElementById('securityDetailsLink');
+        if (report) {
+            report.href = mozillaReportUrl(data);
+            report.textContent = copy.reportLink || report.textContent;
+        }
+
+        const cta = document.getElementById('securityCtaBlock');
+        if (cta) cta.classList.toggle('hidden', data.verdict === 'Optimal');
+
+        if (securityResultsSection) {
+            securityResultsSection.classList.remove('hidden');
+            securityResultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    if (securityAnalyzeBtn) securityAnalyzeBtn.addEventListener('click', handleSecurityAnalyze);
+    if (securityUrlInput) {
+        securityUrlInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleSecurityAnalyze();
+            }
+        });
     }
 
     if (speedAnalyzeBtn) speedAnalyzeBtn.addEventListener('click', handleSpeedAnalyze);
