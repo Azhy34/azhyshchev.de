@@ -985,21 +985,21 @@
             <div class="card-accent" style="background: var(--peach);"></div>
             <div class="card-body">
               <div class="card-meta">
-                <span class="card-type">Automatisierung · KI Bild · Retail</span>
+                <span class="card-type">Für Unternehmen · KI Bild und Video</span>
                 <span class="card-readtime">5 Min Lesezeit</span>
               </div>
-              <h2 class="card-title">Tapeten-Visualisierung per KI: Photoshop wird ersetzt</h2>
-              <p class="card-excerpt">Automatisierung des manuellen Photoshop-Workflows für einen Tapetenhändler: geometrische Transformation vs. KI-Generierung — die Architekturentscheidung, die zählt. Was für Tapetenhändler, Küchenstudios und Möbelhäuser funktioniert.</p>
+              <h2 class="card-title">KI-Bilder für Unternehmen als Pipeline</h2>
+              <p class="card-excerpt">Aus Ihren Produktdateien werden Bilder und Videos: feste Regeln, Prüfung vor der Auslieferung, günstigere Bild-API. Mit Praxisbeispiel.</p>
               <div class="card-tags">
+                <span class="tag">React 19</span>
+                <span class="tag">TypeScript</span>
                 <span class="tag">Python</span>
-                <span class="tag">FastAPI</span>
-                <span class="tag">Gemini</span>
-                <span class="tag">React</span>
-                <span class="tag">Supabase</span>
+                <span class="tag">Nano Banana</span>
+                <span class="tag">Kling</span>
               </div>
             </div>
             <div class="card-footer">
-              <div class="metric-pill">Ergebnis: <span>Manuelle Routine → vollautomatisch</span></div>
+              <div class="metric-pill">Ergebnis: <span>ca. 40 % günstiger pro Bild</span></div>
               <a class="read-link" href="/de/artikel/tapeten-ki-automatisierung/">Artikel lesen →</a>
             </div>
           </article>
@@ -2002,46 +2002,20 @@
     <div class="modal">
       <div class="modal-header">
         <div>
-          <div class="modal-section-label">Fallstudie · Automatisierung · KI Bild · Retail</div>
-          <h2 class="modal-title">Tapeten-Visualisierung per KI: Photoshop wird ersetzt</h2>
+          <div class="modal-section-label">Für Unternehmen · KI Bild und Video</div>
+          <h2 class="modal-title">KI-Bilder für Unternehmen als Pipeline</h2>
         </div>
         <button class="modal-close" onclick="closeModal('modal-tapeten')">&#x2715;</button>
       </div>
       <div class="modal-body">
         <div>
           <div class="modal-section-label">Das Problem</div>
-          <div class="modal-text">
-            <p>Ein polnischer Tapetenhandler mit 90.500+ monatlichen Suchanfragen brauchte eine skalierbare Losung fur sein Kernproblem: Kunden konnen sich nicht vorstellen, wie eine Tapete in ihrem Raum aussieht. Der bisherige Workflow — manuell in Photoshop rendern, Variante fur Variante — kostete Stunden pro Woche und liess sich nicht auf eine ganze Kollektion skalieren.</p>
-          </div>
+          <div class="modal-text"><p>Unternehmen brauchen laufend Produktbilder und Anzeigenmotive in vielen Varianten. Fotoshootings sind dafür teuer und langsam.</p></div>
         </div>
         <div>
-          <div class="modal-section-label">Die zentrale Architekturentscheidung</div>
-          <div class="modal-text">
-            <p>Geometrische Transformation vs. KI-Generierung — das ist die Frage, die den gesamten Systemdesign bestimmt.</p>
-            <p><strong>Geometrische Transformation:</strong> Perspektivische Homografie bildet das Tapetenmuster exakt auf die Wandflache ab. Prazise, deterministisch, keine Artefakte, perfekte Farbwiedergabe. Ideal fur Produktvisualisierung, wo Genauigkeit zahlt.</p>
-            <p><strong>KI-Generierung (Gemini):</strong> Erzeugt realistische Raumstimmung mit natiurlichem Licht und Schattenwurf. Besser fur kreative Inspiration, nicht fur exakte Produktdarstellung.</p>
-            <p>Fur Tapeten gewinnt geometrische Transformation. Fur Kuchenstudios, Moblierung und kreative Visualisierung ist KI die bessere Wahl. Die richtige Entscheidung hangt vom Anwendungsfall ab — dieser Artikel erklart, wann was einzusetzen ist.</p>
-          </div>
-        </div>
-        <div>
-          <div class="modal-section-label">Was gebaut wurde</div>
-          <div class="modal-text">
-            <p>Eine Produktions-Web-App mit React-Frontend und FastAPI-Backend: Raumfoto hochladen → Wand-Eckpunkte per Mausklick definieren → Tapetenmuster auswahlen → KI rendert das Ergebnis in Echtzeit. Batch-Modus verarbeitet 300+ Varianten automatisch. Ergebnisse in Supabase gespeichert, sofort auf der Produktseite eingebunden.</p>
-          </div>
-        </div>
-        <div>
-          <div class="modal-section-label">Kernergebnisse</div>
-          <div class="modal-metrics">
-            <div class="modal-metric"><span class="modal-metric-val">300+</span><span class="modal-metric-lbl">Varianten automatisch</span></div>
-            <div class="modal-metric"><span class="modal-metric-val">4 Std.</span><span class="modal-metric-lbl">Build bis erster Deploy</span></div>
-            <div class="modal-metric"><span class="modal-metric-val">90.500</span><span class="modal-metric-lbl">Suchanfragen / Monat</span></div>
-          </div>
-        </div>
-        <div>
-          <div class="modal-section-label">Tech-Stack</div>
-          <div class="modal-stack">
-            <span class="stack-chip">Python</span><span class="stack-chip">FastAPI</span><span class="stack-chip">OpenCV</span><span class="stack-chip">Gemini</span><span class="stack-chip">React</span><span class="stack-chip">TypeScript</span><span class="stack-chip">Supabase</span><span class="stack-chip">Railway</span>
-          </div>
+          <div class="modal-section-label">Die Lösung</div>
+          <div class="modal-text"><p>Eine Pipeline erzeugt aus der Produktdatei Bilder und Videos und prüft jedes Ergebnis. Bild-API über KIE.ai. Entstanden für den Tapetenshop MoonBloom.</p></div>
+          <div class="modal-stack"><span class="stack-chip">React 19</span><span class="stack-chip">TypeScript</span><span class="stack-chip">Python</span><span class="stack-chip">Nano Banana</span><span class="stack-chip">Kling</span></div>
         </div>
       </div>
       <div class="modal-footer">

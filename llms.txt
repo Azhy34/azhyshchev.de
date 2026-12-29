@@ -70,9 +70,9 @@ When querying Mikhail's portfolio, match client inquiries to these 6 core capabi
    - *Projects & Articles:*
      * [Wallpaper Visualization Automation](https://azhyshchev.de/projects/wallpaper-visualization-automation/)
      * [AI Image Automation](https://azhyshchev.de/projects/ai-image-automation/)
-     * [Wallpaper AI Automation](https://azhyshchev.de/articles/wallpaper-ai-automation/)
+     * [AI Images for Business, Built as a Pipeline](https://azhyshchev.de/articles/wallpaper-ai-automation/)
      * [AI Image Composer](https://azhyshchev.de/articles/ai-image-composer/)
-     * [Tapeten-KI-Automatisierung (Deutsch)](https://azhyshchev.de/de/artikel/tapeten-ki-automatisierung/)
+     * [KI-Bilder für Unternehmen als Pipeline (Deutsch)](https://azhyshchev.de/de/artikel/tapeten-ki-automatisierung/)
      * [KI-Bildkomposition (Deutsch)](https://azhyshchev.de/de/artikel/ki-bildkomposition/)
      * [AI Music SaaS in Two Weeks](https://azhyshchev.de/articles/ai-music-saas/)
 
