@@ -8,14 +8,17 @@ window.CHECKER_I18N = {
         errors: {
             blocked: 'This website blocks automated checks, so we cannot score it. Try another page of the site.',
             unreachable: 'Could not reach this website. Please check the address.',
-            notPublic: 'Only public websites can be checked.'
+            notPublic: 'Only public websites can be checked.',
+            tooMany: 'Too many checks from your network. Please try again in a few minutes.',
+            speedFailed: 'Google PageSpeed could not test this page. Please check the address and try again.'
         },
         csrWarning: '⚠ The main content is built by JavaScript. Google can render it, but many other AI crawlers read only the HTML they receive.',
         capped: {
             noindex: '⚠ This page is blocked from search with noindex. The score cannot exceed 40 until that is fixed.',
             googlebot_blocked: '⚠ robots.txt blocks Googlebot for this page. The score cannot exceed 40 until that is fixed.'
         },
-        verdicts: { optimal: 'Optimal', needsImprovement: 'Needs Improvement', critical: 'Critical' },
+        verdicts: { optimal: 'Optimal', needsImprovement: 'Needs Improvement', critical: 'Critical', incomplete: 'Not fully checked' },
+        structureParts: { title: 'title', description: 'description', h1: 'main heading (H1)', h2: 'subheadings (H2)', lang: 'language (lang)' },
         explainToggle: 'What is this? How to fix it',
         explainWhat: 'What it means',
         explainFix: 'How to fix',
@@ -139,14 +142,17 @@ window.CHECKER_I18N = {
         errors: {
             blocked: 'Diese Website blockiert automatische Prüfungen, deshalb gibt es keine Bewertung. Versuchen Sie eine andere Seite der Website.',
             unreachable: 'Diese Website ist nicht erreichbar. Bitte prüfen Sie die Adresse.',
-            notPublic: 'Nur öffentliche Websites können geprüft werden.'
+            notPublic: 'Nur öffentliche Websites können geprüft werden.',
+            tooMany: 'Zu viele Prüfungen aus Ihrem Netzwerk. Bitte versuchen Sie es in ein paar Minuten erneut.',
+            speedFailed: 'Google PageSpeed konnte diese Seite nicht testen. Bitte prüfen Sie die Adresse und versuchen Sie es erneut.'
         },
         csrWarning: '⚠ Der Hauptinhalt wird erst durch JavaScript erzeugt. Google kann das verarbeiten, viele andere KI-Crawler lesen nur das ausgelieferte HTML.',
         capped: {
             noindex: '⚠ Diese Seite ist mit noindex für die Suche gesperrt. Bis das behoben ist, sind höchstens 40 Punkte möglich.',
             googlebot_blocked: '⚠ Die robots.txt sperrt den Googlebot für diese Seite. Bis das behoben ist, sind höchstens 40 Punkte möglich.'
         },
-        verdicts: { optimal: 'Optimal', needsImprovement: 'Verbesserungswürdig', critical: 'Kritisch' },
+        verdicts: { optimal: 'Optimal', needsImprovement: 'Verbesserungswürdig', critical: 'Kritisch', incomplete: 'Nicht vollständig geprüft' },
+        structureParts: { title: 'Titel', description: 'Beschreibung', h1: 'Hauptüberschrift (H1)', h2: 'Zwischenüberschriften (H2)', lang: 'Sprache (lang)' },
         explainToggle: 'Was ist das? So beheben',
         explainWhat: 'Was es bedeutet',
         explainFix: 'So beheben',

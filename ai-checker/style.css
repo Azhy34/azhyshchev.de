@@ -193,7 +193,13 @@ body {
   font-family: inherit;
   font-size: 1rem;
   box-shadow: 4px 4px 0 var(--black);
-  outline: none;
+  min-width: 0;
+}
+
+.checker-input:focus-visible,
+.checker-btn:focus-visible {
+  outline: 3px solid #1a5fb4;
+  outline-offset: 3px;
 }
 
 .checker-btn {
@@ -302,6 +308,10 @@ body {
 }
 
 @media (max-width: 600px) {
+  .checker-input-group {
+    flex-direction: column;
+  }
+
   .inline-cta-btn {
     white-space: normal;
   }

@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.detail || t.genericFailed);
+                throw new Error(localizeError(data.detail));
             }
 
             console.log('Speed analysis result received:', data);
@@ -225,7 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 data.opportunities.forEach(opp => {
                     const row = document.createElement('div');
                     row.className = 'speed-opp-item';
-                    row.innerHTML = `<span class="speed-opp-title">${opp.title}</span><span class="speed-opp-savings">${opp.savings}</span>`;
+                    row.innerHTML = `<span class="speed-opp-title">${escapeHtml(opp.title)}</span><span class="speed-opp-savings">${escapeHtml(opp.savings)}</span>`;
                     oppsList.appendChild(row);
                 });
             } else {
@@ -267,28 +267,32 @@ document.addEventListener('DOMContentLoaded', () => {
         // Top section
         document.getElementById('targetUrl').textContent = data.url;
         const scoreVal = document.getElementById('scoreValue');
-        scoreVal.textContent = data.score;
-        
+        // Below 100 when a check could not be verified: show "80/80", never a scaled-up 100
+        const maxScore = data.max_score || 100;
+        const share = Math.floor(data.score * 100 / maxScore);
+        scoreVal.textContent = maxScore === 100 ? data.score : `${data.score}/${maxScore}`;
+
         // Color coding score
-        scoreVal.className = 'score-num ' + getTotalScoreClass(data.score);
+        scoreVal.className = 'score-num ' + getTotalScoreClass(share);
         
         const verdictBadge = document.getElementById('verdictBadge');
-        // Backend owns the thresholds (>=90 Optimal, >=70 Needs Improvement) —
+        // Backend owns the thresholds (>=90 Optimal, >=70 Needs Improvement):
         // localize its verdict instead of re-deriving it from the score here.
         const verdictLabels = {
             'Optimal': t.verdicts.optimal,
             'Needs Improvement': t.verdicts.needsImprovement,
-            'Critical': t.verdicts.critical
+            'Critical': t.verdicts.critical,
+            'Incomplete': t.verdicts.incomplete
         };
         const verdictText = verdictLabels[data.verdict] || data.verdict;
 
         verdictBadge.textContent = verdictText;
-        verdictBadge.className = 'verdict-badge ' + getBgClass(data.score);
+        verdictBadge.className = 'verdict-badge ' + (data.verdict === 'Incomplete' ? 'bg-mid' : getBgClass(share));
 
         // Progress bar
         const progressBar = document.getElementById('progressBar');
         progressBar.style.width = data.score + '%';
-        progressBar.className = 'progress-bar ' + getBgClass(data.score);
+        progressBar.className = 'progress-bar ' + getBgClass(share);
 
         // Warnings above the cards: score cap first, then JavaScript rendering
         resultsSection.querySelectorAll('.csr-warning').forEach(function (el) { el.remove(); });
@@ -363,6 +367,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (detail.includes('blocked our automated check')) return t.errors.blocked;
         if (detail.includes('Could not reach website')) return t.errors.unreachable;
         if (detail.includes('Only public')) return t.errors.notPublic;
+        if (detail.includes('Too many checks')) return t.errors.tooMany;
+        if (detail.includes('PageSpeed')) return t.errors.speedFailed;
         return t.genericFailed;
     }
 
@@ -398,9 +404,13 @@ document.addEventListener('DOMContentLoaded', () => {
         // Unknown ids or codes fall back to the English text of the API
         const texts = t.checks[id] || {};
         const [detail, tip] = (texts.codes || {})[check.code] || [check.detail, check.recommendation];
+        const params = Object.assign({}, check.params);
+        if (params.missing) {
+            params.missing = params.missing.split(', ').map(name => t.structureParts[name] || name).join(', ');
+        }
         const localizedTitle = escapeHtml(texts.title || formatTitle(id));
-        const localizedDetail = escapeHtml(fill(detail || '', check.params));
-        const localizedRec = tip ? escapeHtml(fill(tip, check.params)) : null;
+        const localizedDetail = escapeHtml(fill(detail || '', params));
+        const localizedRec = tip ? escapeHtml(fill(tip, params)) : null;
 
         // Short "what it means / how to fix" tooltip popover.
         // Floats above the button on hover/tap without changing card height or stretching grid.
