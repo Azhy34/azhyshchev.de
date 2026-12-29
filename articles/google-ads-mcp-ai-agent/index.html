@@ -6,8 +6,8 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Google Ads MCP: Google's official server is read-only. A safe AI agent setup with its own backend cut a real account's CPC from 0.82 to 0.47 EUR.">
-  <meta name="keywords" content="google ads mcp, google ads mcp server, ai agent google ads, claude google ads, google ads cost, google cpc, google ads budget, google ads management, safe AI agent, MCP server, AI-Enabled Automation Engineer">
+  <meta name="description" content="Manage Google Ads with an AI agent safely: official MCP vs paid SaaS vs self-hosted open-source v1.4 (68 tools, account daily budget cap, GA4, CPC 0.82 to 0.47 EUR).">
+  <meta name="keywords" content="google ads mcp, google ads mcp server, ai agent google ads, claude google ads, google ads cost, google cpc, google ads budget, google ads management, safe AI agent, MCP server, self-hosted google ads mcp, AI-Enabled Automation Engineer">
   <meta name="author" content="Mikhail Azhyshchev">
   <link rel="canonical" href="https://azhyshchev.de/articles/google-ads-mcp-ai-agent/">
   <link rel="alternate" hreflang="en" href="https://azhyshchev.de/articles/google-ads-mcp-ai-agent/" />
@@ -16,7 +16,7 @@
 
   <meta property="og:site_name" content="Mikhail Azhyshchev">
   <meta property="og:title" content="Google Ads MCP: An AI Agent That Can't Burn Your Budget">
-  <meta property="og:description" content="Google's official MCP server is read-only. How an AI agent runs Google Ads safely through its own backend: CPC 0.82 → 0.47 EUR.">
+  <meta property="og:description" content="Run Google Ads with Claude safely: account-wide daily budget cap in code, Shopping + GA4, $0/mo self-hosted open source. Real account: CPC 0.82 to 0.47 EUR.">
   <meta property="og:url" content="https://azhyshchev.de/articles/google-ads-mcp-ai-agent/">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://azhyshchev.de/articles/google-ads-mcp-ai-agent/og.png">
@@ -27,7 +27,7 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Google Ads MCP: An AI Agent That Can't Burn Your Budget">
-  <meta name="twitter:description" content="Google's official MCP server is read-only. How an AI agent runs Google Ads safely through its own backend: CPC 0.82 → 0.47 EUR.">
+  <meta name="twitter:description" content="Run Google Ads with Claude safely: account-wide daily budget cap in code, Shopping + GA4, $0/mo self-hosted open source. Real account: CPC 0.82 to 0.47 EUR.">
   <meta name="twitter:image" content="https://azhyshchev.de/articles/google-ads-mcp-ai-agent/og.png">
   <meta name="twitter:image:alt" content="Google Ads MCP: An AI Agent That Can't Burn Your Budget">
 
@@ -42,7 +42,7 @@
         "@id": "https://azhyshchev.de/articles/google-ads-mcp-ai-agent/#article",
         "headline": "Google Ads MCP: How an AI Agent Runs Your Ads Without Burning the Budget",
         "image": "https://azhyshchev.de/articles/google-ads-mcp-ai-agent/og.png",
-        "description": "Google's official Google Ads MCP server is read-only. How an AI agent can still run a Google Ads account safely through your own backend with business rules, and what it did to the CPC on a real account.",
+        "description": "How to manage Google Ads with an AI agent without burning budget: Google's official MCP v0.0.7 vs paid SaaS vs self-hosted open-source v1.4 (68 tools, account-wide daily budget cap, read-back verification, Shopping and GA4), plus real CPC results.",
         "author": {
           "@type": "Person",
           "@id": "https://azhyshchev.de/#person",
@@ -52,7 +52,7 @@
         },
         "publisher": { "@id": "https://azhyshchev.de/#person" },
         "datePublished": "2026-10-13",
-        "dateModified": "2026-11-02",
+        "dateModified": "2026-12-29",
         "inLanguage": "en",
         "keywords": "google ads mcp, google ads mcp server, ai agent google ads, claude google ads, google ads cost, google cpc, google ads budget, google ads management",
         "url": "https://azhyshchev.de/articles/google-ads-mcp-ai-agent/",
@@ -67,7 +67,7 @@
         "description": "A case study on running Google Ads with an AI agent through your own backend: business rules, bid limits, a journal of every action, and what happened to the CPC.",
         "isPartOf": { "@id": "https://azhyshchev.de/#website" },
         "author": { "@id": "https://azhyshchev.de/#person" },
-        "dateModified": "2026-11-02",
+        "dateModified": "2026-12-29",
         "inLanguage": "en",
         "breadcrumb": { "@id": "https://azhyshchev.de/articles/google-ads-mcp-ai-agent/#breadcrumb" }
       },
@@ -96,7 +96,7 @@
             "name": "Is the official Google Ads MCP server enough?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "For reading, yes. Google's docs describe the official server as strictly read-only: it lists accounts, runs GAQL queries and returns resource metadata, but it cannot modify bids, pause campaigns or create assets. To change anything, an agent needs mutate access to the Google Ads API, and that is where your own backend with business rules comes in."
+              "text": "For reading reports and adding negative keywords or labels, yes. As of December 2026 (v0.0.7), Google's official MCP server supports reporting and limited propose-and-confirm mutations for negatives, labels and assets, but it still cannot create, edit, pause or enable campaigns, ad groups, ads, budgets, bids or Shopping. For real account management, you need your own backend with budget limits in code."
             }
           },
           {
@@ -112,7 +112,7 @@
             "name": "Can Claude manage Google Ads?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A model like Claude can read reports, spot patterns in search terms and propose changes. What it may actually change depends on the tools behind it. Connected straight to the API it can break things, so I put a backend between the agent and Google Ads: hard bid limits, a health check before work and a journal of every call."
+              "text": "Yes, when connected to task-level tools with limits in code. Instead of letting Claude guess raw API calls, safe-google-ads-mcp v1.4 exposes 68 ready tools (Search, Shopping, negatives, audits, GA4 join) with an account-wide daily budget cap, 0.05 EUR bid steps, read-back verification and an audit log."
             }
           },
           {
@@ -120,7 +120,15 @@
             "name": "How do I stop an AI agent from overspending?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Do not rely on the model being careful. Put the limits in code. In my setup a bid ceiling cannot leave the range of 0.10 to 3.00 EUR and moves only in steps of 0.05 EUR. On 05.10.2026 a malformed ceiling change was rejected and nothing was changed. Every call is written to a journal you can read."
+              "text": "Do not rely on the model being careful. Put hard limits in code. In safe-google-ads-mcp v1.4, an account-wide daily budget cap blocks any change that pushes total enabled daily budgets over your ceiling (100 EUR by default), CPC ceilings move only in 0.05 EUR steps within 0.10 to 3.00 EUR, new Shopping campaigns start paused, empty ad groups cannot be enabled, and every budget or status change is read back from Google."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who sees my Google Ads data, and can I change budgets from Claude without a hosted SaaS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "With a self-hosted MCP server like safe-google-ads-mcp (MIT), your OAuth tokens, policy rules and audit logs stay on your own machine or server, not in a third-party SaaS cloud. You can change daily budgets, bid ceilings, keywords, Search and Shopping campaigns from Claude Code, Claude Desktop or Cursor for $0/month, within the account-wide daily budget cap set in your local policy file."
             }
           },
           {
@@ -261,15 +269,15 @@
         </nav>
 
         <div class="article-hero">
-          <div class="article-type">Case Study · Google Ads · AI Agent</div>
+          <div class="article-type">Business Guide &amp; Case Study · Google Ads · AI Agent · v1.4</div>
           <h1 class="article-title">Google Ads MCP: How an AI Agent Runs Your Ads Without Burning the Budget</h1>
-          <p class="article-lead">An AI agent can run Google Ads, but Google's official Google Ads MCP server is read-only, so safe changes need your own backend with business rules. On a real account, the average CPC went from 0.82 EUR (July) to 0.47 EUR (August to September 2026) at about 9 EUR a day.</p>
-          <p class="article-lead">I am Mikhail Azhyshchev, an AI-Enabled Automation Engineer in Munich. This page shows what I built, what the numbers on a real small-budget account look like, and why the agent never talks to the Google Ads API directly.</p>
+          <p class="article-lead">You can manage your own Google Ads account with an AI agent like Claude, without paying $100/month for a hosted SaaS or handing your ad account to a third-party cloud. Google's official MCP server (v0.0.7) covers reports and negative keywords, but still cannot manage budgets, bids, campaigns or Shopping. Safe day-to-day control requires your own backend with hard budget caps in code.</p>
+          <p class="article-lead">I am Mikhail Azhyshchev, an AI-Enabled Automation Engineer in Munich. Below is how my open-source self-hosted setup (<strong>safe-google-ads-mcp v1.4</strong>, 68 task-level tools) works for business owners, how it compares to official and paid SaaS options, and what it did on a real account: average CPC dropped from 0.82 EUR to 0.47 EUR at about 9 EUR a day.</p>
           <div class="metrics-row">
-            <div class="metric-box"><strong>0.82 → 0.47 EUR</strong><span>Average CPC, windows and campaign counts in the results table</span></div>
-            <div class="metric-box"><strong>~8.92 EUR</strong><span>Spend per day across 4 countries (DE, AT, ES, FR)</span></div>
-            <div class="metric-box"><strong>909</strong><span>Real search queries reviewed in one 30 day audit</span></div>
-            <div class="metric-box"><strong>22.07 EUR</strong><span>Leak found and stopped: 11 clicks, 0 sales</span></div>
+            <div class="metric-box"><strong>0.82 → 0.47 EUR</strong><span>Average CPC on a live account (Jul vs Aug-Sep 2026)</span></div>
+            <div class="metric-box"><strong>68 Ready Tools</strong><span>1 task = 1 tool, 10 built-in playbooks, 320+ tests</span></div>
+            <div class="metric-box"><strong>Account Cap</strong><span>Hard daily budget ceiling across all enabled campaigns</span></div>
+            <div class="metric-box"><strong>22.07 EUR</strong><span>Wrong-product leak found in 909 queries and stopped</span></div>
           </div>
         </div>
 
@@ -291,73 +299,124 @@
           </div>
 
           <div class="neo-card">
-            <div class="section-label">The risk</div>
-            <h2 class="section-title">Why you should not plug an AI agent straight into Google Ads</h2>
+            <div class="section-label">Plain-English workflow</div>
+            <h2 class="section-title">What you can actually ask in chat</h2>
             <div class="prose">
-              <p>Start with what Google itself says. Google's official Google Ads MCP server is read-only in the current release. Its documentation calls it "strictly read-only" and states that it cannot modify bids, pause campaigns or create new assets. It offers three tools: list the accessible accounts, run a query in Google's query language (GAQL) and read resource metadata. That is useful for reports and audits, and nothing more.</p>
-              <p>So the moment you want the agent to change something, it needs write access to the Google Ads API itself. Two facts from Google's developer documentation matter here:</p>
-              <ul>
-                <li>The API has no object locking. If two edits hit the same object at the same time, the API answers with a CONCURRENT_MODIFICATION_ERROR instead of protecting you.</li>
-                <li>Google recommends that you use test accounts, prefer read-only requests where possible, set validate_only on change requests, and review the change history afterwards.</li>
-              </ul>
-              <p>Read between the lines: the API executes what it is sent. It does not know that a bid is absurd for the product you sell. It does not know your business.</p>
-              <h3>What can go wrong in plain words</h3>
-              <ul>
-                <li>The agent raises a bid ceiling by a large jump because a report looked good for two days.</li>
-                <li>The agent enables a campaign that you paused on purpose.</li>
-                <li>The agent edits the wrong field and overwrites a setting you never meant to touch.</li>
-              </ul>
-              <p>None of these are exotic. They are what happens when a capable tool has permission and no rules. A generic Google Ads MCP server with write access gives the agent the permission. It cannot give it your rules, because it has never seen your business.</p>
+              <p>You do not write API queries or click through 14 tabs. Every common ad task is wrapped into one ready tool, so you talk to Claude Code, Claude Desktop or Cursor in normal words:</p>
+            </div>
+            <div class="check-list">
+              <div class="check-item">
+                <strong>"Audit my Search campaigns and show the ad groups that waste the most money."</strong>
+                <span>One tool replaces roughly 14 separate API queries and flags high-spend terms, missing exact keywords and weak ads.</span>
+              </div>
+              <div class="check-item">
+                <strong>"Find search terms with clicks and no conversions and suggest negative keywords."</strong>
+                <span>Reviews real queries, filters out irrelevant intent and prepares exact negative keywords without touching profitable terms.</span>
+              </div>
+              <div class="check-item">
+                <strong>"Where do I lose impression share: budget or ad rank?"</strong>
+                <span>Shows whether you need more budget or better landing pages before you spend another euro on higher bids.</span>
+              </div>
+              <div class="check-item">
+                <strong>"Is my shop ready for Google Shopping? What is missing in Merchant Center?"</strong>
+                <span>Checks Google Ads and Merchant Center together, names every blocker, and creates new Shopping campaigns paused by default.</span>
+              </div>
+              <div class="check-item">
+                <strong>"Compare my top 5 spending ad groups with landing page engagement in GA4."</strong>
+                <span>Combines ad spend with what visitors actually do after the click, so you know whether to fix the ad or the page.</span>
+              </div>
             </div>
           </div>
 
           <div class="neo-card">
-            <div class="section-label">The setup</div>
-            <h2 class="section-title">What a safe Google Ads MCP setup looks like</h2>
+            <div class="section-label">The risk &amp; market options</div>
+            <h2 class="section-title">Official Google MCP vs Hosted SaaS vs Self-Hosted Backend</h2>
             <div class="prose">
-              <p>The agent never touches the Google Ads API. It talks to my backend: a custom MCP server with business logic in front of the API. The backend decides what is allowed, and the API only ever sees requests that passed. In practice this means five rules, written in plain words:</p>
+              <p>Before building anything, look at the three real ways to connect an AI agent to Google Ads in late 2026:</p>
+              <p><strong>1. Google's official Google Ads MCP server (v0.0.7, checked Dec 2026):</strong> great for reading reports and GAQL queries, and it now supports limited Propose &amp; Confirm mutations for negative keywords, labels and asset uploads. However, Google's own documentation still explicitly rules out managing campaigns, ad groups, ads, budgets, bids or Shopping. It cannot run your account day to day.</p>
+              <p><strong>2. Hosted SaaS MCP tools (AskAds, Adako, PaidSync, AdSync and similar):</strong> fast browser setup and a built-in Approve button. The trade-offs for a small or mid-size business are recurring fees ($79 to $249/month once you pass tiny 100-call free tiers), OAuth tokens sitting in a third-party cloud (a common GDPR/DSGVO blocker in Germany and DACH), and missing GA4 or Shopping coverage in several tools.</p>
+              <p><strong>3. Self-hosted open-source backend (safe-google-ads-mcp, MIT):</strong> runs on your own machine or server for $0/month with zero call limits. Your credentials, rules and audit log never leave your control, and the agent works across Search, Shopping, Merchant Center and GA4.</p>
+            </div>
+            <div class="table-wrap" style="margin-top:16px;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Option</th>
+                    <th>Monthly Cost</th>
+                    <th>Can Manage Budgets, Bids &amp; Campaigns?</th>
+                    <th>Data &amp; Credentials</th>
+                    <th>GA4 + Shopping + Your Business Rules</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Official Google Ads MCP (v0.0.7)</strong></td>
+                    <td>$0</td>
+                    <td>No (reports, negatives, labels and assets only)</td>
+                    <td>Your machine / cloud</td>
+                    <td>No</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Hosted SaaS MCP (AskAds, Adako, PaidSync, etc.)</strong></td>
+                    <td>$79 to $249/mo (100-300 free calls)</td>
+                    <td>Yes (browser Approve button)</td>
+                    <td>Third-party SaaS cloud</td>
+                    <td>Partial (many lack Shopping or GA4 join)</td>
+                  </tr>
+                  <tr style="background:rgba(185,221,183,0.35);">
+                    <td><strong>Self-Hosted safe-google-ads-mcp (v1.4, MIT)</strong></td>
+                    <td><strong>$0/mo</strong> (unlimited calls)</td>
+                    <td><strong>Yes</strong> (68 ready tools with hard caps in code)</td>
+                    <td><strong>100% yours</strong> (GDPR/DSGVO friendly)</td>
+                    <td><strong>Yes</strong> (Search, Shopping, GA4, 10 playbooks, policy file)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="prose" style="margin-top:14px;">
+              <p>Why not just connect an agent to raw Google Ads API mutate calls? Because the raw API executes whatever it is sent. It has no object locking, no budget sanity check and no knowledge of your business. A prompt saying "be careful with the budget" is only a request. Code is a hard stop.</p>
+            </div>
+          </div>
+
+          <div class="neo-card">
+            <div class="section-label">Budget protection (v1.4)</div>
+            <h2 class="section-title">How it stops an AI agent from overspending</h2>
+            <div class="prose">
+              <p>The agent never touches the Google Ads API directly. It talks to a custom MCP server where your business rules live in Python code and a local policy file. If a request breaks a limit, it is refused locally before a single byte reaches Google:</p>
             </div>
             <div class="check-list">
               <div class="check-item">
-                <strong>1. A health check before any work</strong>
-                <span>Before the agent may use a single ad tool, it must pass a check of the tooling, of changes made outside the agent, and of the process state. If something looks off, the owner has to confirm before work continues.</span>
+                <strong>1. Account-wide daily budget cap in code</strong>
+                <span>You set one ceiling for all enabled campaigns combined (100 EUR/day by default in your policy file). If two campaigns already total 70 EUR/day and the agent tries to raise one to 90 EUR/day, the server blocks it with <code>ACCOUNT_BUDGET_CAP</code> and changes nothing.</span>
               </div>
               <div class="check-item">
-                <strong>2. Hard bid limits and small steps</strong>
-                <span>A bid ceiling has a floor and a ceiling that live in code, and it can only move in small steps. A big jump is not something the agent can talk its way into.</span>
+                <strong>2. Small bid steps and paused-by-default launches</strong>
+                <span>CPC ceilings stay between 0.10 and 3.00 EUR and move strictly in 0.05 EUR steps per call. New Shopping campaigns are always created paused, and new Search campaigns start paused by default.</span>
               </div>
               <div class="check-item">
-                <strong>3. Negative keyword lists per country, plus duplicate detection</strong>
-                <span>Each country has its own list of searches you never want to pay for. The backend also finds keywords that compete against each other across your own campaigns.</span>
+                <strong>3. Five-level gap detection before spend starts</strong>
+                <span>The server checks Campaign, Ad Group, Ad, Assets and Shopping/Merchant Center in code and names what is missing. It also refuses to enable an ad group that lacks an active keyword and an active ad.</span>
               </div>
               <div class="check-item">
-                <strong>4. Change only the named field</strong>
-                <span>Every change says exactly which setting it touches. Everything else in the campaign stays as it was.</span>
+                <strong>4. Read-back verification and full audit trail</strong>
+                <span>After changing a budget, status, date, name, headline or image, the server reads the object back from Google to confirm what was actually saved. Every call lands in a redacted JSON journal and reconciles against Google's own Change History.</span>
               </div>
               <div class="check-item">
-                <strong>5. A journal of every action</strong>
-                <span>Every call is written down with the time, the tool, whether it only read or really changed something, the result and a trace ID. You can answer "what happened and why" weeks later without asking anyone.</span>
+                <strong>5. Preflight health gate and your own policy file</strong>
+                <span>Every session starts with a health check for errors and manual edits made outside the agent. Your accounts, domains, target countries and forbidden words live in one git-ignored <code>config/policy.local.json</code> file.</span>
               </div>
             </div>
-            <div class="highlight-box">
-              <h3>FastMCP Evolution: What's New in v1.1.0 (November 2026)</h3>
-              <p>The system has evolved from an internal prototype into an enterprise open-source framework, now expanded to <strong>59 purpose-built tools</strong> and battle-tested across 237 offline unit tests.</p>
-              <ul>
-                <li><strong>59 Tools (+23 Added):</strong> Deep lifecycle management for ad groups, image assets, geo-targeting, conversion goals, and search term mining.</li>
-                <li><strong>Google Shopping &amp; Merchant Center Integration:</strong> Audits feed readiness (<code>check_shopping_readiness</code>) across Merchant Center IDs and products before campaigns can be touched. Every new shopping campaign is forced to <strong>PAUSED</strong> by design.</li>
-                <li><strong>Business Policy as Data:</strong> All company rules (account IDs, forbidden negative terms, allowed hosts, coupon parameters) are isolated in a git-ignored <code>config/policy.local.json</code> file. Code is 100% agnostic and zero-leak.</li>
-                <li><strong>Hard Invariants:</strong> The agent is physically blocked from deleting your last target country, cannot enable an empty ad group, and steps CPC ceilings strictly by &plusmn;0.05 EUR.</li>
-                <li><strong>W3C Distributed Tracing:</strong> Full observability capturing Google upstream request IDs and separating local validation latency from Google gRPC execution.</li>
-                <li><strong>237 Offline Tests:</strong> 100% validation suite runs in 2.2 seconds without spending a cent on live APIs.</li>
-              </ul>
-              <div style="margin-top:16px;padding:12px 16px;background:rgba(255,255,255,0.06);border-radius:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <div class="highlight-box" style="margin-top:18px;">
+              <h3>Open-Source Release: safe-google-ads-mcp v1.4.0 (December 2026)</h3>
+              <p>Built from production use and released under the MIT license: <strong>68 ready-to-use tools</strong>, <strong>10 built-in Agent Skills (playbooks)</strong> and <strong>320+ automated offline tests</strong>. You also no longer need a Google Ads Developer Token to connect: Google retired developer tokens in September 2026 (OAuth + Explorer/Basic access is enough).</p>
+              <div style="margin-top:16px;padding:14px 16px;background:var(--white);border:2px solid var(--black);box-shadow:3px 3px 0 var(--black);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
                 <div>
-                  <strong>Open-Source Framework on GitHub:</strong>
-                  <p style="margin:2px 0 0 0;font-size:14px;color:#cbd5e1;">Clone the engine, set your business rules in JSON, and connect Claude Code or Cursor safely.</p>
+                  <strong>Path 1: Self-host it yourself ($0/mo, MIT)</strong>
+                  <p style="margin:4px 0 0 0;font-size:0.82rem;color:var(--black);">Clone the repo, set your daily budget cap in JSON, and connect Claude Code, Claude Desktop or Cursor.</p>
                 </div>
-                <a class="cta-btn" href="https://github.com/Azhy34/safe-google-ads-mcp" target="_blank" rel="noreferrer" style="font-size:13px;padding:8px 16px;">View on GitHub →</a>
+                <a class="cta-btn" href="https://github.com/Azhy34/safe-google-ads-mcp?utm_source=portfolio&amp;utm_medium=referral&amp;utm_campaign=google-ads-mcp-ai-agent&amp;utm_content=v14_github_box" target="_blank" rel="noreferrer" style="background:var(--black);color:var(--white);border-color:var(--black);font-size:0.82rem;padding:10px 16px;">View on GitHub →</a>
               </div>
-              <p style="margin-top:12px;"><a href="/projects/ai-ads-management/?utm_source=portfolio&amp;utm_medium=internal&amp;utm_campaign=google-ads-mcp-ai-agent&amp;utm_content=engineering_case_link"><strong>Technical Deep-Dive: FastMCP Architecture, Tracing &amp; Post-Run Evals →</strong></a></p>
+              <p style="margin-top:14px;"><a href="/projects/ai-ads-management/?utm_source=portfolio&amp;utm_medium=internal&amp;utm_campaign=google-ads-mcp-ai-agent&amp;utm_content=engineering_case_link"><strong>For engineers &amp; CTOs: FastMCP Architecture, Tracing &amp; Full Tool Catalog →</strong></a></p>
             </div>
           </div>
 
@@ -441,43 +500,51 @@
                 <tbody>
                   <tr>
                     <td>14:02:11</td>
-                    <td><code>check_preflight_gate</code></td>
+                    <td><code>preflight_log_check</code></td>
                     <td><span style="display:inline-block;padding:2px 6px;border:1px solid #111;background:var(--sky);font-size:0.68rem;font-weight:800;">HEALTH</span></td>
                     <td>CID: <code>753-***-****</code></td>
-                    <td>All preflight checks green. Operating policy v1.1.0 active.</td>
+                    <td>All preflight checks green. Operating policy v1.4.0 active.</td>
                     <td><span style="font-weight:700;color:#166534;">PASSED</span> (38ms)</td>
                   </tr>
                   <tr>
                     <td>14:02:15</td>
-                    <td><code>audit_search_terms</code></td>
+                    <td><code>get_ad_group_audit_brief</code></td>
                     <td><span style="display:inline-block;padding:2px 6px;border:1px solid #111;background:var(--cream);font-size:0.68rem;font-weight:800;">READ</span></td>
-                    <td>Campaign: <code>Search_Core</code> (7d spend &gt; 0)</td>
-                    <td>184 queries parsed. 4 non-intent search patterns flagged.</td>
+                    <td>Campaign: <code>Search_Core</code> (30d audit)</td>
+                    <td>14 queries combined in 1 call. 4 non-intent search patterns flagged.</td>
                     <td><span style="font-weight:700;color:#166534;">200 OK</span> (215ms)</td>
                   </tr>
                   <tr>
                     <td>14:02:28</td>
-                    <td><code>add_campaign_negatives</code></td>
+                    <td><code>add_negative_keywords</code></td>
                     <td><span style="display:inline-block;padding:2px 6px;border:1px solid #111;background:var(--yellow);font-size:0.68rem;font-weight:800;">MUTATE</span></td>
                     <td>Negatives: <code>[free, crack, diy, test]</code></td>
-                    <td>Exact match. Checked against negative whitelist. Zero leak.</td>
+                    <td>Exact match. Checked against negative policy. Zero leak.</td>
                     <td><span style="font-weight:700;color:#166534;">APPLIED</span> (310ms)</td>
                   </tr>
                   <tr>
                     <td>14:03:04</td>
-                    <td><code>update_cpc_ceiling</code></td>
+                    <td><code>step_bid_threshold</code></td>
                     <td><span style="display:inline-block;padding:2px 6px;border:1px solid #111;background:var(--yellow);font-size:0.68rem;font-weight:800;">MUTATE</span></td>
                     <td><code>0.55€ → 0.50€</code> (Search_Core)</td>
-                    <td>Step invariant verified: &Delta; = -0.05&euro; (within &plusmn;0.05&euro; boundary).</td>
+                    <td>Step invariant verified: &Delta; = -0.05&euro; (within &plusmn;0.05&euro; boundary). Read-back confirmed.</td>
                     <td><span style="font-weight:700;color:#166534;">MUTATED</span> (240ms)</td>
                   </tr>
                   <tr style="background:#fed7aa;">
                     <td>14:03:22</td>
-                    <td><code>set_adgroup_status</code></td>
+                    <td><code>set_ad_group_status</code></td>
                     <td><span style="display:inline-block;padding:2px 6px;border:1px solid #111;background:var(--coral);font-size:0.68rem;font-weight:800;">MUTATE</span></td>
                     <td>AdGroup <code>#49102</code>: <code>ENABLE</code></td>
                     <td><strong>Safety Invariant Triggered:</strong> Target group has 0 active ads. Spend blocked.</td>
                     <td><span style="font-weight:800;color:#991b1b;background:#fee2e2;padding:2px 6px;border:1px solid #991b1b;">BLOCKED</span> (14ms)</td>
+                  </tr>
+                  <tr style="background:#fed7aa;">
+                    <td>14:03:35</td>
+                    <td><code>set_campaign_daily_budget</code></td>
+                    <td><span style="display:inline-block;padding:2px 6px;border:1px solid #111;background:var(--coral);font-size:0.68rem;font-weight:800;">MUTATE</span></td>
+                    <td><code>40€ → 90€</code> (Total 120€ &gt; 100€ cap)</td>
+                    <td><strong>ACCOUNT_BUDGET_CAP:</strong> Combined daily budget exceeds 100 EUR policy ceiling. Nothing changed.</td>
+                    <td><span style="font-weight:800;color:#991b1b;background:#fee2e2;padding:2px 6px;border:1px solid #991b1b;">BLOCKED</span> (11ms)</td>
                   </tr>
                   <tr>
                     <td>14:03:45</td>
@@ -486,14 +553,6 @@
                     <td>Merchant Center: <code>284910***</code></td>
                     <td>Feed synced. 1 product pending review &rarr; shopping campaign held PAUSED.</td>
                     <td><span style="font-weight:700;color:#1e3a8a;">HELD</span> (190ms)</td>
-                  </tr>
-                  <tr>
-                    <td>14:04:10</td>
-                    <td><code>write_audit_telemetry</code></td>
-                    <td><span style="display:inline-block;padding:2px 6px;border:1px solid #111;background:var(--cream);font-size:0.68rem;font-weight:800;">SYSTEM</span></td>
-                    <td>W3C Trace ID: <code>4bf92f35...</code></td>
-                    <td>Upstream Google Request ID committed to persistent audit log.</td>
-                    <td><span style="font-weight:700;color:#166534;">SYNCED</span> (22ms)</td>
                   </tr>
                 </tbody>
               </table>
@@ -525,27 +584,32 @@
 
           <div class="neo-card">
             <div class="section-label">The honest part</div>
-            <h2 class="section-title">Why this is engineering work, not a plugin, and who it suits</h2>
+            <h2 class="section-title">Honest limits: what this server does NOT do, and who it suits</h2>
             <div class="prose">
-              <p>You cannot install safe Google Ads management as a plugin. The value sits in the rules: how high a bid may go, how fast it may move, which searches you never want, and who has to confirm when something looks off. Those rules are different in every business, so somebody has to write them down and build them into the tooling. That is the engineering work I do.</p>
-              <p>It suits you if:</p>
+              <p>Clear boundaries build more trust than marketing promises. Before you install this or ask me to set it up, know what the server does not cover:</p>
               <ul>
-                <li>You spend roughly 5-50 EUR a day in the DACH region and want control over where it goes.</li>
-                <li>You want routine Google Ads management done every day, not whenever somebody has a free hour.</li>
-                <li>You want to see what was changed and why, in a journal you can read yourself.</li>
+                <li><strong>No built-in browser Approve button:</strong> this is a self-hosted tool, not a hosted SaaS dashboard. Keep tool confirmation prompts enabled in your AI client (Claude Code, Cursor) for write actions.</li>
+                <li><strong>Google's own delivery rules still apply:</strong> the account cap limits daily budgets changed through this server. It cannot stop already-running campaigns or prevent Google from spending up to 2x a daily budget on a peak day (Google balances it over the month).</li>
+                <li><strong>It does not replace strategy, offer or landing pages:</strong> it removes the mechanical daily routine and blocks costly mistakes. If the offer or page does not convert, automation only exposes that faster.</li>
               </ul>
-              <p>It does not suit you if you want a full-service agency that also handles strategy, creative and client meetings. For that, hire an agency. If the business-side question is where your money leaks across all channels, start with the article <a href="/articles/ai-google-ads-management/?utm_source=portfolio&amp;utm_medium=internal&amp;utm_campaign=google-ads-mcp-ai-agent&amp;utm_content=related_article">One control panel for every ad channel you run</a>.</p>
+              <h3>Who this setup suits</h3>
+              <ul>
+                <li>Business owners and e-commerce teams spending roughly 5 to 100 EUR a day who want to run Google Ads themselves with an AI agent, without paying a monthly SaaS fee or agency retainer.</li>
+                <li>Teams in Germany and DACH who want their ad credentials, business rules and audit logs to stay inside their own environment.</li>
+                <li>Anyone who wants a clear record of every change instead of a black box.</li>
+              </ul>
+              <p>If your first question is where ad budget leaks across multiple channels, read <a href="/articles/ai-google-ads-management/?utm_source=portfolio&amp;utm_medium=internal&amp;utm_campaign=google-ads-mcp-ai-agent&amp;utm_content=related_article">One control panel for every ad channel you run</a>.</p>
             </div>
           </div>
 
           <div class="cta-strip">
             <div>
-              <strong>Want to know what your own account is leaking?</strong>
-              <p>In 30 minutes we look at your search terms and your bid ceilings and decide whether an agent backend makes sense for you. If it does not, you still leave with a list of what to block.</p>
+              <strong>Two ways to use this for your Google Ads account</strong>
+              <p>Set it up yourself for free from GitHub (MIT), or book a 30-minute call: we review your search terms and budget rules and decide whether a custom self-hosted setup makes sense for your account.</p>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
               <a class="cta-btn" href="https://calendly.com/azhyshchev/30min?utm_source=portfolio&amp;utm_medium=website&amp;utm_campaign=booking&amp;utm_content=google_ads_mcp_ai_agent" target="_blank" rel="noreferrer">Book a 30 min call</a>
-              <a class="cta-btn outline" href="mailto:azhyshchev@gmail.com">Email me instead</a>
+              <a class="cta-btn outline" href="https://github.com/Azhy34/safe-google-ads-mcp?utm_source=portfolio&amp;utm_medium=referral&amp;utm_campaign=google-ads-mcp-ai-agent&amp;utm_content=cta_mid_github" target="_blank" rel="noreferrer">Get free on GitHub →</a>
             </div>
           </div>
 
@@ -559,7 +623,7 @@
               </div>
               <div class="faq-item">
                 <div class="faq-q">Is the official Google Ads MCP server enough?</div>
-                <div class="faq-a">For reading, yes. Google's docs describe the official server as strictly read-only: it lists accounts, runs GAQL queries and returns resource metadata, but it cannot modify bids, pause campaigns or create assets. To change anything, an agent needs mutate access to the Google Ads API, and that is where your own backend with business rules comes in.</div>
+                <div class="faq-a">For reading reports and adding negative keywords or labels, yes. As of December 2026 (v0.0.7), Google's official MCP server supports reporting and limited propose-and-confirm mutations for negatives, labels and assets, but it still cannot create, edit, pause or enable campaigns, ad groups, ads, budgets, bids or Shopping. For real account management, you need your own backend with budget limits in code.</div>
               </div>
               <div class="faq-item">
                 <div class="faq-q">What does Google Ads cost with a small budget?</div>
@@ -567,11 +631,15 @@
               </div>
               <div class="faq-item">
                 <div class="faq-q">Can Claude manage Google Ads?</div>
-                <div class="faq-a">A model like Claude can read reports, spot patterns in search terms and propose changes. What it may actually change depends on the tools behind it. Connected straight to the API it can break things, so I put a backend between the agent and Google Ads: hard bid limits, a health check before work and a journal of every call.</div>
+                <div class="faq-a">Yes, when connected to task-level tools with limits in code. Instead of letting Claude guess raw API calls, safe-google-ads-mcp v1.4 exposes 68 ready tools (Search, Shopping, negatives, audits, GA4 join) with an account-wide daily budget cap, 0.05 EUR bid steps, read-back verification and an audit log.</div>
               </div>
               <div class="faq-item">
                 <div class="faq-q">How do I stop an AI agent from overspending?</div>
-                <div class="faq-a">Do not rely on the model being careful. Put the limits in code. In my setup a bid ceiling cannot leave the range of 0.10 to 3.00 EUR and moves only in steps of 0.05 EUR. On 05.10.2026 a malformed ceiling change was rejected and nothing was changed. Every call is written to a journal you can read.</div>
+                <div class="faq-a">Do not rely on the model being careful. Put hard limits in code. In safe-google-ads-mcp v1.4, an account-wide daily budget cap blocks any change that pushes total enabled daily budgets over your ceiling (100 EUR by default), CPC ceilings move only in 0.05 EUR steps within 0.10 to 3.00 EUR, new Shopping campaigns start paused, empty ad groups cannot be enabled, and every budget or status change is read back from Google.</div>
+              </div>
+              <div class="faq-item">
+                <div class="faq-q">Who sees my Google Ads data, and can I change budgets from Claude without a hosted SaaS?</div>
+                <div class="faq-a">With a self-hosted MCP server like safe-google-ads-mcp (MIT), your OAuth tokens, policy rules and audit logs stay on your own machine or server, not in a third-party SaaS cloud. You can change daily budgets, bid ceilings, keywords, Search and Shopping campaigns from Claude Code, Claude Desktop or Cursor for $0/month, within the account-wide daily budget cap set in your local policy file.</div>
               </div>
               <div class="faq-item">
                 <div class="faq-q">Do I still need a Google Ads agency?</div>

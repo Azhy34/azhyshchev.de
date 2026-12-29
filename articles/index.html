@@ -717,7 +717,7 @@
                 <span class="card-readtime">9 min read</span>
               </div>
               <h2 class="card-title">Google Ads MCP: An AI Agent That Can't Burn Your Budget</h2>
-              <p class="card-excerpt">Google's official Google Ads MCP server is read-only. To let an AI agent change bids safely, it needs your own backend with business rules. Real account: CPC 0.82 to 0.47 EUR.</p>
+              <p class="card-excerpt">Manage your own Google Ads account with Claude safely: official MCP v0.0.7 vs paid SaaS vs self-hosted open-source v1.4 (68 tools, account daily budget cap, GA4). Real account: CPC 0.82 to 0.47 EUR.</p>
               <div class="card-tags">
                 <span class="tag">Google Ads</span>
                 <span class="tag">MCP</span>
@@ -1431,13 +1431,13 @@
         <div>
           <div class="modal-section-label">Problem</div>
           <div class="modal-text">
-            <p>An AI agent can read a Google Ads account, but Google's official MCP server is read-only, and raw API write access has no business rules: no bid limits, no negative keyword policy, no journal.</p>
+            <p>Google's official MCP server (v0.0.7) covers reports and negatives, but cannot manage budgets, bids, campaigns or Shopping. Hosted SaaS tools charge $79 to $249/mo and keep OAuth tokens in third-party clouds.</p>
           </div>
         </div>
         <div>
           <div class="modal-section-label">Solution &amp; Architecture</div>
           <div class="modal-text">
-            <p>The agent talks to my own backend: a custom MCP server with 36 tools, a preflight health check, hard bid limits of 0.10 to 3.00 EUR in 0.05 EUR steps, per-country negative keyword lists and an audit journal. Result on a small e-commerce account: average CPC from 0.82 to 0.47 EUR at about 9 EUR a day.</p>
+            <p>Self-hosted open-source backend (safe-google-ads-mcp v1.4, MIT): 68 ready tools, 10 built-in playbooks, an account-wide daily budget cap in code, 0.05 EUR bid steps, Shopping + GA4 join, read-back verification and an audit journal. Real account: CPC 0.82 to 0.47 EUR at about 9 EUR/day.</p>
           </div>
           <div class="modal-stack">
             <span class="stack-chip">Python</span>

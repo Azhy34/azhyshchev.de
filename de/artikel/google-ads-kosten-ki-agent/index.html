@@ -6,8 +6,8 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Google Ads Kosten senken mit KI-Agent: eigenes Backend statt Direktzugriff. Echte Zahlen: CPC von 0,82 auf 0,47 EUR bei etwa 8,92 EUR pro Tag.">
-  <meta name="keywords" content="google ads kosten, google ads kosten senken, google ads agentur, google werbung kosten, google ads betreuung, adwords optimieren, google ads kosten pro monat, google cpc, google ads ki agent, google ads mcp">
+  <meta name="description" content="Google Ads Kosten senken mit KI-Agent: offizieller MCP v0.0.7 vs. SaaS vs. Self-Hosted v1.4 (68 Tools, Tagesbudget-Limit im Code, GA4, CPC 0,82 auf 0,47 EUR).">
+  <meta name="keywords" content="google ads kosten, google ads kosten senken, google ads agentur, google werbung kosten, google ads betreuung, adwords optimieren, google ads kosten pro monat, google cpc, google ads ki agent, google ads mcp, self-hosted mcp server">
   <meta name="author" content="Mikhail Azhyshchev">
   <link rel="canonical" href="https://azhyshchev.de/de/artikel/google-ads-kosten-ki-agent/">
   <link rel="alternate" hreflang="de" href="https://azhyshchev.de/de/artikel/google-ads-kosten-ki-agent/" />
@@ -16,7 +16,7 @@
 
   <meta property="og:site_name" content="Mikhail Azhyshchev">
   <meta property="og:title" content="Google Ads Kosten senken mit einem KI-Agenten">
-  <meta property="og:description" content="Der offizielle MCP Server von Google ist nur lesend. Wie ein KI-Agent Google Ads sicher führt: CPC 0,82 → 0,47 EUR.">
+  <meta property="og:description" content="Google Ads sicher mit KI-Agent verwalten: Konto-Tageslimit im Code, Shopping + GA4, 0 EUR/Monat Self-Hosted Open Source. Echtes Konto: CPC 0,82 auf 0,47 EUR.">
   <meta property="og:url" content="https://azhyshchev.de/de/artikel/google-ads-kosten-ki-agent/">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://azhyshchev.de/de/artikel/google-ads-kosten-ki-agent/og.png">
@@ -27,7 +27,7 @@
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Google Ads Kosten senken mit einem KI-Agenten">
-  <meta name="twitter:description" content="Der offizielle MCP Server von Google ist nur lesend. Wie ein KI-Agent Google Ads sicher führt: CPC 0,82 → 0,47 EUR.">
+  <meta name="twitter:description" content="Google Ads sicher mit KI-Agent verwalten: Konto-Tageslimit im Code, Shopping + GA4, 0 EUR/Monat Self-Hosted Open Source. Echtes Konto: CPC 0,82 auf 0,47 EUR.">
   <meta name="twitter:image" content="https://azhyshchev.de/de/artikel/google-ads-kosten-ki-agent/og.png">
   <meta name="twitter:image:alt" content="Google Ads Kosten senken mit einem KI-Agenten">
 
@@ -42,7 +42,7 @@
         "@id": "https://azhyshchev.de/de/artikel/google-ads-kosten-ki-agent/#article",
         "headline": "Google Ads Kosten senken: Wie ein KI-Agent Ihr Konto führt, ohne Budget zu verbrennen",
         "image": "https://azhyshchev.de/de/artikel/google-ads-kosten-ki-agent/og.png",
-        "description": "Google Ads Kosten senken mit einem KI-Agenten: warum der Agent nicht direkt an die API gehört, wie ein eigenes Backend mit Geschäftsregeln aussieht und welche Zahlen ein Konto mit kleinem Budget zeigt.",
+        "description": "Google Ads Kosten senken mit einem KI-Agenten: Vergleich von offiziellem Google MCP v0.0.7, SaaS-Tools und Self-Hosted Open-Source v1.4 (68 Tools, Konto-Tageslimit im Code, Read-Back, Shopping und GA4) plus echte CPC-Zahlen.",
         "author": {
           "@type": "Person",
           "@id": "https://azhyshchev.de/#person",
@@ -52,7 +52,7 @@
         },
         "publisher": { "@id": "https://azhyshchev.de/#person" },
         "datePublished": "2026-10-13",
-        "dateModified": "2026-11-02",
+        "dateModified": "2026-12-29",
         "inLanguage": "de",
         "keywords": "google ads kosten, google ads kosten senken, google ads agentur, google werbung kosten, google ads betreuung, adwords optimieren, google ads kosten pro monat, google cpc, google ads ki agent",
         "url": "https://azhyshchev.de/de/artikel/google-ads-kosten-ki-agent/",
@@ -66,7 +66,7 @@
         "name": "Google Ads Kosten senken mit KI-Agent",
         "description": "Ein KI-Agent kann Google Ads führen, wenn ein eigenes Backend mit Geschäftsregeln dazwischen steht. Ergebnisse eines Kontos mit kleinem Budget in DE, AT, ES und FR.",
         "isPartOf": { "@id": "https://azhyshchev.de/#website" },
-        "dateModified": "2026-11-02",
+        "dateModified": "2026-12-29",
         "inLanguage": "de",
         "breadcrumb": { "@id": "https://azhyshchev.de/de/artikel/google-ads-kosten-ki-agent/#breadcrumb" }
       },
@@ -103,7 +103,7 @@
             "name": "Reicht der offizielle Google Ads MCP Server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Zum Lesen ja, zum Verwalten nein. Laut Google Dokumentation ist er in der aktuellen Version strikt lesend und kann keine Gebote ändern, keine Kampagnen pausieren und keine neuen Assets anlegen. Für Änderungen braucht ein Agent Schreibzugriff auf die Google Ads API selbst, und dort fehlen Ihre Geschäftsregeln. Die gehören in ein eigenes Backend."
+              "text": "Für Berichte und negative Keywords ja, für den Alltag im Konto nein. Stand Dezember 2026 (v0.0.7) unterstützt Googles offizieller Server Berichte sowie begrenzte Änderungen (Ausschlussbegriffe, Labels, Assets) per Propose-and-Confirm. Kampagnen, Anzeigengruppen, Anzeigen, Budgets, Gebote und Shopping kann er weiterhin nicht verwalten. Dafür brauchen Sie ein eigenes Backend mit Budgetgrenzen im Code."
             }
           },
           {
@@ -111,7 +111,15 @@
             "name": "Wie verhindere ich, dass ein KI-Agent zu viel ausgibt?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Mit harten Grenzen im Code, nicht mit Bitten an das Modell. Bei mir liegt die Gebotsobergrenze zwischen 0,10 und 3,00 EUR und bewegt sich nur in Schritten von 0,05 EUR. Am 05.10.2026 lehnte die Prüfschicht eine fehlerhafte Änderung ab, es wurde nichts geändert. Dazu kommen ein Gesundheitscheck vor jeder Arbeit und ein Protokoll aller Aufrufe."
+              "text": "Mit harten Grenzen im Code, nicht mit Bitten an das Modell. In safe-google-ads-mcp v1.4 blockiert ein gemeinsames Tagesbudget-Limit für das gesamte Konto (Standard 100 EUR) jede Erhöhung über die Obergrenze. CPC-Obergrenzen bewegen sich nur in 0,05-EUR-Schritten zwischen 0,10 und 3,00 EUR, neue Shopping-Kampagnen starten pausiert, leere Anzeigengruppen lassen sich nicht aktivieren, und jede Budget- oder Statusänderung wird bei Google zurückgelesen."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wer sieht meine Google Ads Daten, und kann ich Budgets ohne Cloud-SaaS über Claude ändern?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bei einem Self-Hosted MCP Server wie safe-google-ads-mcp (MIT) bleiben OAuth-Zugänge, Geschäftsregeln und Audit-Protokolle auf Ihrem eigenen Rechner oder Server und nicht in einer fremden SaaS-Cloud (DSGVO-freundlich). Sie können Tagesbudgets, Gebotsobergrenzen, Keywords sowie Search- und Shopping-Kampagnen direkt aus Claude Code, Claude Desktop oder Cursor für 0 EUR/Monat steuern, immer innerhalb des gemeinsamen Konto-Tageslimits."
             }
           },
           {
@@ -254,15 +262,15 @@
         </nav>
 
         <header class="article-hero">
-          <div class="article-type">Google Ads · KI-Agent · Eigenes Backend</div>
+          <div class="article-type">Praxisleitfaden &amp; Fallstudie · Google Ads · KI-Agent · v1.4</div>
           <h1 class="article-title">Google Ads Kosten senken: Wie ein KI-Agent Ihr Konto führt, ohne Budget zu verbrennen</h1>
-          <p class="article-lead">Ein KI-Agent kann Ihre Google Ads Kosten senken, wenn er nicht direkt am Konto hängt. Der offizielle Google Ads MCP Server liest nur; sichere Änderungen brauchen ein eigenes Backend mit Geschäftsregeln. Auf einem echten Konto sank der CPC von 0,82 EUR (Juli) auf 0,47 EUR (August bis September 2026) bei etwa 8,92 EUR pro Tag.</p>
-          <p class="article-lead">Ich bin Mikhail Azhyshchev, AI-Enabled Automation Engineer in München. Ich baue KI-Agenten und die Backends dahinter für Unternehmen im DACH-Raum. Dieser Artikel zeigt ohne Fachchinesisch, wie das aussieht und was dabei herauskam.</p>
+          <p class="article-lead">Sie können Ihr Google Ads Konto selbst mit einem KI-Agenten wie Claude steuern, ohne 100 EUR im Monat für ein SaaS-Tool zu zahlen oder Ihre Zugangsdaten in eine fremde Cloud zu legen. Googles offizieller MCP Server (v0.0.7) deckt Berichte und negative Keywords ab, verwaltet aber weiterhin keine Budgets, Gebote, Kampagnen oder Shopping. Sichere Steuerung im Alltag braucht ein eigenes Backend mit harten Budgetgrenzen im Code.</p>
+          <p class="article-lead">Ich bin Mikhail Azhyshchev, AI-Enabled Automation Engineer in München. Unten sehen Sie, wie mein Open-Source Self-Hosted Setup (<strong>safe-google-ads-mcp v1.4</strong>, 68 fertige Aufgaben-Tools) für Unternehmen arbeitet, wie es gegen den offiziellen Server und bezahlte SaaS-Dienste abschneidet und was es auf einem echten Konto bewirkte: CPC von 0,82 auf 0,47 EUR bei rund 8,92 EUR pro Tag.</p>
           <div class="metrics-row">
-            <div class="metric-box"><strong>0,82 auf 0,47 EUR</strong><span>Durchschnittlicher CPC: 05.07. bis 04.08.2026 gegenüber 18.08. bis 17.09.2026</span></div>
-            <div class="metric-box"><strong>etwa 8,92 EUR pro Tag</strong><span>Gesamtausgaben in 4 Ländern (DE, AT, ES, FR), 18.08. bis 17.09.2026</span></div>
-            <div class="metric-box"><strong>909 Suchanfragen</strong><span>Echte Suchbegriffe geprüft, 30 Tage bis 15.08.2026</span></div>
-            <div class="metric-box"><strong>22,07 EUR Leck gestoppt</strong><span>11 Klicks, 0 Verkäufe, Anzeigengruppe am 04.08.2026 pausiert</span></div>
+            <div class="metric-box"><strong>0,82 → 0,47 EUR</strong><span>Durchschnittlicher CPC im Live-Konto (Jul vs. Aug-Sep 2026)</span></div>
+            <div class="metric-box"><strong>68 fertige Tools</strong><span>1 Aufgabe = 1 Tool, 10 Playbooks, 320+ Tests</span></div>
+            <div class="metric-box"><strong>Konto-Tageslimit</strong><span>Hartes Budget-Limit über alle aktiven Kampagnen im Code</span></div>
+            <div class="metric-box"><strong>22,07 EUR Leck</strong><span>Aus 909 Suchbegriffen gefunden und sofort gestoppt</span></div>
           </div>
         </header>
 
@@ -285,70 +293,126 @@
           </div>
 
           <div class="neo-card">
-            <div class="section-label">Das Risiko</div>
-            <h2 class="section-title">Warum man einen KI-Agenten nicht direkt an Google Ads anschließt</h2>
+            <div class="section-label">Alltag im Chat</div>
+            <h2 class="section-title">Was Sie den Agenten in normaler Sprache fragen können</h2>
             <div class="prose">
-              <p>Der naheliegende Weg: den Agenten direkt mit der Google Ads API oder einem fertigen MCP Server verbinden. Das klingt bequem und ist genau der Punkt, an dem Konten Schaden nehmen. Die API führt aus, was man ihr schickt. Ob eine Änderung für Ihr Geschäft sinnvoll ist, prüft sie nicht.</p>
-              <p>Das sagt die Dokumentation von Google selbst (geprüft am 13.10.2026):</p>
-              <ul>
-                <li>Der offizielle Google Ads MCP Server ist in der aktuellen Version rein lesend. Er bietet drei Werkzeuge: <code>list_accessible_customers</code>, <code>search</code> (GAQL-Abfragen) und <code>get_resource_metadata</code>. Laut Dokumentation kann er keine Gebote ändern, keine Kampagnen pausieren und keine neuen Assets anlegen.</li>
-                <li>Um etwas zu ändern, braucht ein Agent Schreibzugriff (Mutate) auf die Google Ads API selbst.</li>
-                <li>Die API kennt keine Objektsperren. Gleichzeitige Änderungen am selben Objekt führen zum Fehler CONCURRENT_MODIFICATION_ERROR.</li>
-                <li>Für sichere Änderungen empfiehlt Google Testkonten, wo möglich nur lesende Anfragen, validate_only bei Änderungsanfragen und die Prüfung des Änderungsverlaufs (Change History).</li>
-              </ul>
-              <p>Das Ergebnis: Der Server liest, die API schreibt, und dazwischen steht nichts, was Ihre Geschäftsregeln kennt. Wie hoch darf ein Gebot werden? Wie schnell darf es sich ändern? Welche Suchbegriffe wollen Sie nie bezahlen? Wer muss bestätigen? Diese Regeln existieren nur, wenn sie jemand baut. Ein Agent, der sie nicht kennt, kann sie nicht einhalten, so gut das Modell auch ist.</p>
+              <p>Sie schreiben keine API-Abfragen und klicken sich nicht durch 14 Berichte. Jede typische Aufgabe steckt in einem fertigen Werkzeug. Sie sprechen mit Claude Code, Claude Desktop oder Cursor in normaler Sprache:</p>
+            </div>
+            <div class="check-list">
+              <div class="check-item">
+                <strong>„Prüfe meine Suchkampagnen und zeige die Anzeigengruppen mit den höchsten Streuverlusten.“</strong>
+                <span>Ein einzelnes Tool ersetzt rund 14 API-Abfragen und nennt teure Suchbegriffe, fehlende Exact-Keywords und schwache Anzeigen.</span>
+              </div>
+              <div class="check-item">
+                <strong>„Finde Suchanfragen mit Klicks ohne Conversions und schlage negative Keywords vor.“</strong>
+                <span>Wertet echte Suchbegriffe aus, filtert unpassende Anfragen heraus und bereitet exakte Ausschlussbegriffe vor.</span>
+              </div>
+              <div class="check-item">
+                <strong>„Wo verliere ich Anzeigenanteil: am Budget oder am Anzeigenrang?“</strong>
+                <span>Zeigt klar, ob mehr Budget hilft oder ob erst die Landingpage verbessert werden muss.</span>
+              </div>
+              <div class="check-item">
+                <strong>„Ist mein Shop bereit für Google Shopping? Was fehlt im Merchant Center?“</strong>
+                <span>Prüft Google Ads und Merchant Center gemeinsam, nennt jeden Blocker und legt neue Shopping-Kampagnen immer pausiert an.</span>
+              </div>
+              <div class="check-item">
+                <strong>„Vergleiche die 5 teuersten Anzeigengruppen mit dem Nutzerverhalten ihrer Landingpages in GA4.“</strong>
+                <span>Verbindet Klickkosten mit dem, was nach dem Klick auf Ihrer Website passiert.</span>
+              </div>
             </div>
           </div>
 
           <div class="neo-card">
-            <div class="section-label">Die Lösung</div>
-            <h2 class="section-title">So sieht ein sicheres Setup aus: eigenes Backend mit Geschäftsregeln</h2>
+            <div class="section-label">Marktvergleich &amp; Risiko</div>
+            <h2 class="section-title">Offizieller Google MCP vs. Cloud-SaaS vs. eigenes Self-Hosted Backend</h2>
             <div class="prose">
-              <p>Mein Ansatz: Der Agent spricht nie mit der Google Ads API, sondern nur mit meinem Backend. Das ist ein eigener MCP Server in Python mit Geschäftslogik. Er stellt dem Agenten 36 Werkzeuge bereit: Berichte, Suche in den Suchbegriffen, negative Keywords, Schritte für Gebotsobergrenzen, Anzeigenrotation, Änderungsverlauf und Beobachtbarkeit. Jede Regel steckt im Code, nicht in einer Bitte an das Modell. Fünf davon sind für Sie als Inhaber entscheidend:</p>
+              <p>Wer Ende 2026 einen KI-Agenten mit Google Ads verbinden will, hat drei reale Optionen:</p>
+              <p><strong>1. Offizieller Google Ads MCP Server (v0.0.7, Stand Dezember 2026):</strong> stark für Berichte und GAQL-Abfragen; inzwischen gibt es auch begrenzte Schreibfunktionen (Ausschlussbegriffe, Labels, Assets) mit Bestätigungsschritt. Laut Googles eigener Dokumentation kann der Server aber weiterhin keine Kampagnen, Anzeigengruppen, Anzeigen, Budgets, Gebote oder Shopping verwalten.</p>
+              <p><strong>2. Gehostete SaaS-MCP-Dienste (AskAds, Adako, PaidSync, AdSync u. a.):</strong> schneller Start im Browser mit eingebautem Freigabe-Button. Die Kehrseite für KMU: laufende Gebühren von 79 bis 249 USD/Monat (nach 100 bis 300 freien Aufrufen), OAuth-Zugänge in einer fremden Cloud (im DACH-Raum oft ein DSGVO-Hemmschuh) und bei mehreren Anbietern weder Shopping noch GA4.</p>
+              <p><strong>3. Self-Hosted Open-Source Backend (safe-google-ads-mcp, MIT):</strong> läuft für 0 EUR/Monat ohne Aufruf-Limit auf Ihrem eigenen Rechner oder Server. Zugangsdaten, Geschäftsregeln und Protokoll bleiben bei Ihnen, inklusive Search, Shopping, Merchant Center und GA4.</p>
+            </div>
+            <div class="result-table-wrap" style="margin-top:16px;">
+              <table class="result-table">
+                <thead>
+                  <tr>
+                    <th>Option</th>
+                    <th>Monatliche Kosten</th>
+                    <th>Budgets, Gebote &amp; Kampagnen steuern?</th>
+                    <th>Daten &amp; DSGVO</th>
+                    <th>GA4 + Shopping + eigene Regeln</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Offizieller Google Ads MCP (v0.0.7)</strong></td>
+                    <td>0 EUR</td>
+                    <td>Nein (nur Berichte, Negatives, Labels, Assets)</td>
+                    <td>Eigener Rechner / Cloud</td>
+                    <td>Nein</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Cloud-SaaS MCP (AskAds, Adako, PaidSync usw.)</strong></td>
+                    <td>79 bis 249 USD/Monat (100-300 Free-Calls)</td>
+                    <td>Ja (Browser-Freigabe)</td>
+                    <td>Fremde SaaS-Cloud</td>
+                    <td>Teilweise (oft ohne Shopping oder GA4)</td>
+                  </tr>
+                  <tr style="background:rgba(185,221,183,0.35);">
+                    <td><strong>Self-Hosted safe-google-ads-mcp (v1.4, MIT)</strong></td>
+                    <td><strong>0 EUR/Monat</strong> (ohne Call-Limit)</td>
+                    <td><strong>Ja</strong> (68 fertige Tools mit harten Limits im Code)</td>
+                    <td><strong>100% bei Ihnen</strong> (DSGVO-freundlich)</td>
+                    <td><strong>Ja</strong> (Search, Shopping, GA4, 10 Playbooks, Policy-Datei)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="prose" style="margin-top:14px;">
+              <p>Warum den Agenten nicht einfach direkt an die Google Ads API anschließen? Weil die API ohne Rückfrage ausführt, was man ihr schickt. Sie kennt keine Objektsperren, kein Tageslimit für Ihr Geschäft und keine verbotenen Begriffe. Ein Prompt wie „sei vorsichtig mit dem Budget“ ist nur eine Bitte. Code ist eine harte Sperre.</p>
+            </div>
+          </div>
+
+          <div class="neo-card">
+            <div class="section-label">Budgetsicherung (v1.4)</div>
+            <h2 class="section-title">Wie der Server verhindert, dass ein KI-Agent Budget verbrennt</h2>
+            <div class="prose">
+              <p>Der Agent spricht nie direkt mit der Google Ads API, sondern nur mit meinem eigenen MCP Server. Ihre Geschäftsregeln stehen im Python-Code und in einer lokalen Konfigurationsdatei. Verstößt eine Anfrage gegen eine Grenze, wird sie lokal abgelehnt, bevor ein Byte an Google geht:</p>
             </div>
             <div class="check-list">
               <div class="check-item">
-                <strong>1. Erst der Gesundheitscheck, dann die Arbeit</strong>
-                <span>Vor jedem Anzeigenwerkzeug prüft das Backend den Zustand der Werkzeuge, Änderungen außerhalb des Agenten und den Prozessstatus. Bis dahin antwortet jedes Werkzeug mit PREFLIGHT_REQUIRED. Steht der Status auf ATTENTION, muss der Inhaber bestätigen, bevor es weitergeht. Im Journal stehen dafür im Oktober 3 Abweisungen.</span>
+                <strong>1. Gemeinsames Tagesbudget-Limit für das ganze Konto</strong>
+                <span>Sie legen eine Obergrenze über alle aktiven Kampagnen zusammen fest (Standard 100 EUR/Tag in Ihrer Policy-Datei). Laufen zwei Kampagnen zusammen bei 70 EUR/Tag und der Agent will eine auf 90 EUR erhöhen, blockiert der Server mit <code>ACCOUNT_BUDGET_CAP</code> und ändert nichts.</span>
               </div>
               <div class="check-item">
-                <strong>2. Harte Grenzen für Gebote</strong>
-                <span>Die Gebotsobergrenze liegt im Code zwischen 0,10 und 3,00 EUR und bewegt sich nur in Schritten von 0,05 EUR. Am 05.10.2026 lehnte die Prüfschicht eine fehlerhafte Änderung der Obergrenze ab. Es wurde nichts geändert.</span>
+                <strong>2. Kleine Gebotsschritte und Start auf Pause</strong>
+                <span>CPC-Obergrenzen bleiben zwischen 0,10 und 3,00 EUR und bewegen sich streng in 0,05-EUR-Schritten pro Aufruf. Neue Shopping-Kampagnen werden immer pausiert angelegt, neue Suchkampagnen standardmäßig ebenfalls.</span>
               </div>
               <div class="check-item">
-                <strong>3. Nur ändern, was benannt ist</strong>
-                <span>Jede Änderung sendet eine ausdrückliche Update-Maske. Es ändert sich ausschließlich das genannte Feld, nichts nebenbei.</span>
+                <strong>3. Lückenprüfung auf 5 Ebenen vor dem Start</strong>
+                <span>Der Server prüft Kampagne, Anzeigengruppe, Anzeige, Assets und Shopping/Merchant Center im Code und meldet genau, was fehlt. Eine Anzeigengruppe ohne aktives Keyword und ohne aktive Anzeige lässt sich nicht aktivieren.</span>
               </div>
               <div class="check-item">
-                <strong>4. Suchbegriffe, die Sie nie wollen</strong>
-                <span>Negativlisten pro Land (DE, FR, ES) und eine automatische Erkennung von Keywords, die sich zwischen Kampagnen gegenseitig Konkurrenz machen.</span>
+                <strong>4. Read-Back-Prüfung und vollständiges Protokoll</strong>
+                <span>Nach Änderungen an Budget, Status, Laufzeit, Namen, Überschriften oder Bildern liest der Server das Objekt bei Google erneut aus und meldet den real gespeicherten Zustand. Jeder Aufruf landet zensiert im JSON-Journal und wird mit Googles Change History abgeglichen.</span>
               </div>
               <div class="check-item">
-                <strong>5. Ein Protokoll für jeden Aufruf</strong>
-                <span>Zeitstempel, Werkzeug, Lesen oder Änderung, Ergebnis, Laufzeit und Trace-ID werden festgehalten. Vom 01.10. bis 13.10.2026 waren es 237 Einträge: 216 Lesezugriffe und 21 Änderungen.</span>
+                <strong>5. Preflight-Check und eigene Policy-Datei</strong>
+                <span>Jede Sitzung startet mit einer Prüfung auf Fehler und manuelle Änderungen außerhalb des Agenten. Konten, Domains, Zielländer und Sperrbegriffe liegen getrennt in <code>config/policy.local.json</code>.</span>
               </div>
             </div>
           </div>
 
           <div class="highlight-box">
-            <h3>FastMCP-Evolution: Neu in Version 1.1.0 (November 2026)</h3>
-            <p>Das System ist von einem internen Prototyp zu einem Open-Source-Enterprise-Framework herangewachsen – erweitert auf <strong>59 spezialisierte Werkzeuge</strong> und abgesichert durch 237 Offline-Tests.</p>
-            <ul>
-              <li><strong>59 Werkzeuge (+23 neu):</strong> Tiefgreifendes Lifecycle-Management für Anzeigengruppen, Bild-Assets, Geo-Targeting, Conversion-Ziele und Suchbegriff-Mining.</li>
-              <li><strong>Google Shopping &amp; Merchant Center Integration:</strong> Automatische Überprüfung des Feed-Status (<code>check_shopping_readiness</code>) über Merchant-Center-IDs hinweg. Jede neue Shopping-Kampagne wird per Design im Status <strong>PAUSED</strong> angelegt.</li>
-              <li><strong>Geschäftsregeln als Daten (Policy as Data):</strong> Alle Unternehmensregeln (Konto-IDs, verbotene Suchbegriffe, erlaubte Domains, Gutschein-Parameter) liegen in einer separaten <code>config/policy.local.json</code>. Der Code selbst ist 100% neutral und lecksicher.</li>
-              <li><strong>Harte Invarianten im Code:</strong> Der Agent kann unmöglich Ihr letztes Zielland löschen, keine leeren Anzeigengruppen aktivieren und verschiebt CPC-Obergrenzen streng um maximal &plusmn;0,05 EUR.</li>
-              <li><strong>W3C Distributed Tracing:</strong> Lückenlose Nachvollziehbarkeit: Erfassung von Google Request-IDs und getrennte Messung lokaler Python-Prüfung vs. Google gRPC-Laufzeit.</li>
-              <li><strong>237 Offline-Tests:</strong> Die komplette Testsuite läuft in 2,2 Sekunden durch – ohne einen Cent für Live-APIs zu verbrauchen.</li>
-            </ul>
-            <div style="margin-top:16px;padding:12px 16px;background:rgba(255,255,255,0.06);border-radius:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <h3>Open-Source-Release: safe-google-ads-mcp v1.4.0 (Dezember 2026)</h3>
+            <p>Aus dem Live-Betrieb entstanden und unter MIT-Lizenz veröffentlicht: <strong>68 fertige Aufgaben-Tools</strong>, <strong>10 eingebaute Playbooks (Skills)</strong> und <strong>320+ automatisierte Offline-Tests</strong>. Ein Google Ads Developer Token ist nicht mehr nötig: Google hat Developer Tokens im September 2026 abgeschafft (OAuth + Explorer/Basic-Zugang reichen aus).</p>
+            <div style="margin-top:16px;padding:14px 16px;background:var(--white);border:2px solid var(--black);box-shadow:3px 3px 0 var(--black);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
               <div>
-                <strong>Open-Source-Framework auf GitHub:</strong>
-                <p style="margin:2px 0 0 0;font-size:14px;color:#cbd5e1;">Klonen Sie die Engine, tragen Sie Ihre Regeln in JSON ein und steuern Sie Ihr Konto sicher über Claude Code oder Cursor.</p>
+                <strong>Weg 1: Selbst installieren (0 EUR/Monat, MIT)</strong>
+                <p style="margin:4px 0 0 0;font-size:0.82rem;color:var(--black);">Repository klonen, Tageslimit in JSON eintragen und sicher mit Claude Code, Claude Desktop oder Cursor verbinden.</p>
               </div>
-              <a class="cta-btn" href="https://github.com/Azhy34/safe-google-ads-mcp" target="_blank" rel="noreferrer" style="font-size:13px;padding:8px 16px;">Auf GitHub ansehen →</a>
+              <a class="cta-btn" href="https://github.com/Azhy34/safe-google-ads-mcp?utm_source=portfolio&amp;utm_medium=referral&amp;utm_campaign=google-ads-kosten-ki-agent&amp;utm_content=v14_github_box" target="_blank" rel="noreferrer" style="background:var(--black);color:var(--white);border-color:var(--black);font-size:0.82rem;padding:10px 16px;">Auf GitHub ansehen →</a>
             </div>
-            <p style="margin-top:12px;"><a href="/de/projekte/google-ads-mcp-server/?utm_source=portfolio&amp;utm_medium=internal&amp;utm_campaign=google-ads-kosten-ki-agent&amp;utm_content=technische_leser_box"><strong>Technischer Deep-Dive: FastMCP-Architektur, Tracing und Evals nach dem Lauf →</strong></a></p>
+            <p style="margin-top:14px;"><a href="/de/projekte/google-ads-mcp-server/?utm_source=portfolio&amp;utm_medium=internal&amp;utm_campaign=google-ads-kosten-ki-agent&amp;utm_content=technische_leser_box"><strong>Für Entwickler &amp; CTOs: FastMCP-Architektur, Tracing und kompletter Tool-Katalog →</strong></a></p>
           </div>
 
           <div class="neo-card">
@@ -387,7 +451,7 @@
             <div class="section-label">Deterministische Pipeline &amp; Audit-Log</div>
             <h2 class="section-title">Datenfluss &amp; Echtzeit-Ausführungsjournal</h2>
             <div class="prose">
-              <p>Ein KI-Agent darf niemals direkten Zugriff auf Werbe-APIs haben. Jede Aktion durchläuft ein vierstufiges deterministisches Gateway in FastMCP. Unten sehen Sie den Datenfluss durch den Schutzschild sowie einen Auszug aus dem боевом Ausführungsjournal.</p>
+              <p>Ein KI-Agent darf niemals direkten Zugriff auf Werbe-APIs haben. Jede Aktion durchläuft ein vierstufiges deterministisches Gateway in FastMCP. Unten sehen Sie den Datenfluss durch den Schutzschild sowie einen Auszug aus dem produktiven Ausführungsjournal.</p>
             </div>
 
             <!-- Pipeline Flow Diagram -->
@@ -430,43 +494,51 @@
                 <tbody>
                   <tr>
                     <td>14:02:11</td>
-                    <td><code>check_preflight_gate</code></td>
+                    <td><code>preflight_log_check</code></td>
                     <td><span style="display:inline-block;padding:2px 6px;border:1px solid #111;background:var(--sky);font-size:0.68rem;font-weight:800;">HEALTH</span></td>
                     <td>CID: <code>753-***-****</code></td>
-                    <td>Alle Prüfungen grün. Betriebspolice v1.1.0 aktiv.</td>
+                    <td>Alle Prüfungen grün. Betriebspolice v1.4.0 aktiv.</td>
                     <td><span style="font-weight:700;color:#166534;">PASSED</span> (38ms)</td>
                   </tr>
                   <tr>
                     <td>14:02:15</td>
-                    <td><code>audit_search_terms</code></td>
+                    <td><code>get_ad_group_audit_brief</code></td>
                     <td><span style="display:inline-block;padding:2px 6px;border:1px solid #111;background:var(--cream);font-size:0.68rem;font-weight:800;">READ</span></td>
-                    <td>Kampagne: <code>Search_Core</code> (7d Ausgaben &gt; 0)</td>
-                    <td>184 Suchbegriffe analysiert. 4 irrelevante Muster erkannt.</td>
+                    <td>Kampagne: <code>Search_Core</code> (30d Audit)</td>
+                    <td>14 Abfragen in 1 Aufruf gebündelt. 4 irrelevante Muster erkannt.</td>
                     <td><span style="font-weight:700;color:#166534;">200 OK</span> (215ms)</td>
                   </tr>
                   <tr>
                     <td>14:02:28</td>
-                    <td><code>add_campaign_negatives</code></td>
+                    <td><code>add_negative_keywords</code></td>
                     <td><span style="display:inline-block;padding:2px 6px;border:1px solid #111;background:var(--yellow);font-size:0.68rem;font-weight:800;">MUTATE</span></td>
                     <td>Negative: <code>[gratis, crack, diy, test]</code></td>
-                    <td>Exakter Match-Typ. Abgleich gegen Whitelist. Null Datenleck.</td>
+                    <td>Exakter Match-Typ. Abgleich gegen Policy. Null Datenleck.</td>
                     <td><span style="font-weight:700;color:#166534;">APPLIED</span> (310ms)</td>
                   </tr>
                   <tr>
                     <td>14:03:04</td>
-                    <td><code>update_cpc_ceiling</code></td>
+                    <td><code>step_bid_threshold</code></td>
                     <td><span style="display:inline-block;padding:2px 6px;border:1px solid #111;background:var(--yellow);font-size:0.68rem;font-weight:800;">MUTATE</span></td>
                     <td><code>0,55€ → 0,50€</code> (Search_Core)</td>
-                    <td>Schritt-Invariante geprüft: &Delta; = -0,05&euro; (im &plusmn;0,05&euro; Rahmen).</td>
+                    <td>Schritt-Invariante geprüft: &Delta; = -0,05&euro; (im &plusmn;0,05&euro; Rahmen). Read-Back bestätigt.</td>
                     <td><span style="font-weight:700;color:#166534;">MUTATED</span> (240ms)</td>
                   </tr>
                   <tr style="background:#fed7aa;">
                     <td>14:03:22</td>
-                    <td><code>set_adgroup_status</code></td>
+                    <td><code>set_ad_group_status</code></td>
                     <td><span style="display:inline-block;padding:2px 6px;border:1px solid #111;background:var(--coral);font-size:0.68rem;font-weight:800;">MUTATE</span></td>
                     <td>Gruppe <code>#49102</code>: <code>ENABLE</code></td>
                     <td><strong>Sicherheits-Invariante ausgelöst:</strong> Gruppe hat 0 aktive Anzeigen. Budget geschützt.</td>
                     <td><span style="font-weight:800;color:#991b1b;background:#fee2e2;padding:2px 6px;border:1px solid #991b1b;">BLOCKED</span> (14ms)</td>
+                  </tr>
+                  <tr style="background:#fed7aa;">
+                    <td>14:03:35</td>
+                    <td><code>set_campaign_daily_budget</code></td>
+                    <td><span style="display:inline-block;padding:2px 6px;border:1px solid #111;background:var(--coral);font-size:0.68rem;font-weight:800;">MUTATE</span></td>
+                    <td><code>40€ → 90€</code> (Summe 120€ &gt; 100€ Limit)</td>
+                    <td><strong>ACCOUNT_BUDGET_CAP:</strong> Gesamtes Tagesbudget übersteigt 100 EUR Limit. Nichts geändert.</td>
+                    <td><span style="font-weight:800;color:#991b1b;background:#fee2e2;padding:2px 6px;border:1px solid #991b1b;">BLOCKED</span> (11ms)</td>
                   </tr>
                   <tr>
                     <td>14:03:45</td>
@@ -475,14 +547,6 @@
                     <td>Merchant Center: <code>284910***</code></td>
                     <td>Feed synchronisiert. 1 Produkt ausstehend &rarr; Kampagne bleibt PAUSED.</td>
                     <td><span style="font-weight:700;color:#1e3a8a;">HELD</span> (190ms)</td>
-                  </tr>
-                  <tr>
-                    <td>14:04:10</td>
-                    <td><code>write_audit_telemetry</code></td>
-                    <td><span style="display:inline-block;padding:2px 6px;border:1px solid #111;background:var(--cream);font-size:0.68rem;font-weight:800;">SYSTEM</span></td>
-                    <td>W3C Trace ID: <code>4bf92f35...</code></td>
-                    <td>Upstream Google Request ID im Audit-Journal gespeichert.</td>
-                    <td><span style="font-weight:700;color:#166534;">SYNCED</span> (22ms)</td>
                   </tr>
                 </tbody>
               </table>
@@ -514,22 +578,27 @@
 
           <div class="cta-strip">
             <div>
-              <strong>Wissen Sie, wofür Ihr Klickbudget aktuell ausgegeben wird?</strong>
-              <p>In 30 Minuten gehen wir gemeinsam Ihre Suchbegriffe durch und prüfen, ob ein Agent mit eigenem Backend zu Ihrem Konto passt.</p>
+              <strong>Zwei Wege für Ihr Google Ads Konto</strong>
+              <p>Installieren Sie das Open-Source-Tool kostenlos von GitHub (MIT) oder buchen Sie 30 Minuten: Wir prüfen Ihre Suchbegriffe und Budgetregeln und klären, ob ein eigenes Setup passt.</p>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
               <a class="cta-btn" href="https://calendly.com/azhyshchev/30min?utm_source=portfolio&amp;utm_medium=website&amp;utm_campaign=booking&amp;utm_content=google_ads_kosten_ki_agent" target="_blank" rel="noreferrer">30-Min Gespräch buchen →</a>
-              <a class="cta-btn outline" href="mailto:azhyshchev@gmail.com">Lieber per E-Mail</a>
+              <a class="cta-btn outline" href="https://github.com/Azhy34/safe-google-ads-mcp?utm_source=portfolio&amp;utm_medium=referral&amp;utm_campaign=google-ads-kosten-ki-agent&amp;utm_content=cta_mid_github" target="_blank" rel="noreferrer">Kostenlos auf GitHub →</a>
             </div>
           </div>
 
           <div class="neo-card">
-            <div class="section-label">Für wen das passt</div>
-            <h2 class="section-title">KI-Agent statt Google Ads Agentur? Für wen das passt</h2>
+            <div class="section-label">Ehrliche Grenzen</div>
+            <h2 class="section-title">Was das Tool NICHT tut – und für wen es passt</h2>
             <div class="prose">
-              <p>Die ehrliche Antwort: nicht für jeden. Der Ansatz passt zu kleinen und mittleren Unternehmen im DACH-Raum, die mit 5 bis 50 EUR pro Tag werben und für diese Summe keine laufende Agenturbetreuung wollen oder brauchen. Dort lohnt sich ein Agent, der die wiederkehrende Arbeit zuverlässig erledigt und jede Änderung protokolliert.</p>
-              <p>Eine Google Ads Agentur bleibt sinnvoll, wenn Sie Strategie, Kreation und Beratung als Paket einkaufen möchten. Das ersetzt der Agent nicht. Er ersetzt die mechanische Arbeit: Berichte, Suchbegriffe, Duplikate, Gebotsobergrenzen.</p>
-              <p>Nicht passend ist der Ansatz, wenn Angebot oder Landingpage nicht stimmen. Dann macht Automatisierung nur schneller sichtbar, was ohnehin nicht funktioniert. Das Audit auf diesem Konto hat genau das gezeigt.</p>
+              <p>Klare Grenzen schaffen mehr Vertrauen als Werbeversprechen. Das leistet dieser Server bewusst nicht:</p>
+              <ul>
+                <li><strong>Kein eigener Browser-Freigabebutton:</strong> Es ist ein Self-Hosted-Werkzeug, kein SaaS-Dashboard. Lassen Sie die Bestätigungsabfrage für Schreib-Tools in Ihrem KI-Client (Claude Code, Cursor) aktiv.</li>
+                <li><strong>Googles Auslieferungsregeln gelten weiter:</strong> Das Konto-Limit begrenzt Tagesbudgets, die über diesen Server geändert werden. Laufende Ausgaben stoppt erst eine Pause, und Google kann an einzelnen Tagen bis zum Doppelten des Tagesbudgets ausgeben (Monatsausgleich).</li>
+                <li><strong>Kein Ersatz für Strategie, Angebot oder Landingpage:</strong> Der Agent übernimmt die tägliche Routine und verhindert teure Fehler. Wenn Angebot oder Seite nicht konvertieren, macht Automatisierung das nur schneller sichtbar.</li>
+              </ul>
+              <h3>Für wen das Setup passt</h3>
+              <p>Für kleine und mittlere Unternehmen im DACH-Raum mit etwa 5 bis 100 EUR Tagesbudget, die ihr Google Ads Konto selbst mit einem KI-Agenten führen wollen – ohne monatliche SaaS-Gebühr, ohne fremde Cloud für Zugangsdaten und ohne laufende Agenturbetreuung für Routineaufgaben.</p>
               <p>Wer erst einmal verstehen will, wo Werbebudget typischerweise versickert: <a href="/articles/ai-google-ads-management/?utm_source=portfolio&amp;utm_medium=internal&amp;utm_campaign=google-ads-kosten-ki-agent&amp;utm_content=business_artikel">Wo Werbebudget versickert und wie ein Kontrollpanel hilft (Englisch)</a>. Den englischen Originalartikel zu diesem Thema finden Sie hier: <a href="/articles/google-ads-mcp-ai-agent/?utm_source=portfolio&amp;utm_medium=internal&amp;utm_campaign=google-ads-kosten-ki-agent&amp;utm_content=englische_version">Google Ads MCP: How an AI Agent Runs Your Ads (Englisch)</a>.</p>
             </div>
           </div>
@@ -548,11 +617,15 @@
               </div>
               <div class="faq-item">
                 <div class="faq-q">Reicht der offizielle Google Ads MCP Server?</div>
-                <div class="faq-a">Zum Lesen ja, zum Verwalten nein. Laut Google Dokumentation ist er in der aktuellen Version strikt lesend und kann keine Gebote ändern, keine Kampagnen pausieren und keine neuen Assets anlegen. Für Änderungen braucht ein Agent Schreibzugriff auf die Google Ads API selbst, und dort fehlen Ihre Geschäftsregeln. Die gehören in ein eigenes Backend.</div>
+                <div class="faq-a">Für Berichte und negative Keywords ja, für den Alltag im Konto nein. Stand Dezember 2026 (v0.0.7) unterstützt Googles offizieller Server Berichte sowie begrenzte Änderungen (Ausschlussbegriffe, Labels, Assets) per Propose-and-Confirm. Kampagnen, Anzeigengruppen, Anzeigen, Budgets, Gebote und Shopping kann er weiterhin nicht verwalten. Dafür brauchen Sie ein eigenes Backend mit Budgetgrenzen im Code.</div>
               </div>
               <div class="faq-item">
                 <div class="faq-q">Wie verhindere ich, dass ein KI-Agent zu viel ausgibt?</div>
-                <div class="faq-a">Mit harten Grenzen im Code, nicht mit Bitten an das Modell. Bei mir liegt die Gebotsobergrenze zwischen 0,10 und 3,00 EUR und bewegt sich nur in Schritten von 0,05 EUR. Am 05.10.2026 lehnte die Prüfschicht eine fehlerhafte Änderung ab, es wurde nichts geändert. Dazu kommen ein Gesundheitscheck vor jeder Arbeit und ein Protokoll aller Aufrufe.</div>
+                <div class="faq-a">Mit harten Grenzen im Code, nicht mit Bitten an das Modell. In safe-google-ads-mcp v1.4 blockiert ein gemeinsames Tagesbudget-Limit für das gesamte Konto (Standard 100 EUR) jede Erhöhung über die Obergrenze. CPC-Obergrenzen bewegen sich nur in 0,05-EUR-Schritten zwischen 0,10 und 3,00 EUR, neue Shopping-Kampagnen starten pausiert, leere Anzeigengruppen lassen sich nicht aktivieren, und jede Budget- oder Statusänderung wird bei Google zurückgelesen.</div>
+              </div>
+              <div class="faq-item">
+                <div class="faq-q">Wer sieht meine Google Ads Daten, und kann ich Budgets ohne Cloud-SaaS über Claude ändern?</div>
+                <div class="faq-a">Bei einem Self-Hosted MCP Server wie safe-google-ads-mcp (MIT) bleiben OAuth-Zugänge, Geschäftsregeln und Audit-Protokolle auf Ihrem eigenen Rechner oder Server und nicht in einer fremden SaaS-Cloud (DSGVO-freundlich). Sie können Tagesbudgets, Gebotsobergrenzen, Keywords sowie Search- und Shopping-Kampagnen direkt aus Claude Code, Claude Desktop oder Cursor für 0 EUR/Monat steuern, immer innerhalb des gemeinsamen Konto-Tageslimits.</div>
               </div>
               <div class="faq-item">
                 <div class="faq-q">Brauche ich dann noch eine Google Ads Agentur?</div>
