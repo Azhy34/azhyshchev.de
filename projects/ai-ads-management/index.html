@@ -6,7 +6,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="How to manage Google Ads with an AI agent safely: an MCP server with business rules, bid limits, a preflight check and tracing of every change.">
+  <meta name="description" content="Manage Google Ads with an AI agent safely: Python FastMCP v1.4 (68 tools, 10 skills) with account daily budget cap, read-back checks and Cloud Trace.">
   <meta name="keywords" content="google ads mcp server, mcp server, fastmcp, google ads api, custom mcp server, mcp server python, mcp server in python, ai agent guardrails, opentelemetry, cloud trace, claude code, agent observability">
   <meta name="author" content="Mikhail Azhyshchev">
   <link rel="canonical" href="https://azhyshchev.de/projects/ai-ads-management/">
@@ -41,9 +41,9 @@
         "@type": "TechArticle",
         "@id": "https://azhyshchev.de/projects/ai-ads-management/#article",
         "headline": "How to Manage Google Ads with an AI Agent: An MCP Server with Business Rules",
-        "description": "How to manage Google Ads with an AI agent: an MCP server in Python (FastMCP, 36 tools) that holds the business rules, checks every session and traces every change.",
+        "description": "How to manage Google Ads with an AI agent: a self-hosted FastMCP server in Python (v1.4, 68 tools, 10 built-in skills, 320+ tests) that enforces an account-wide daily budget cap, 5-level gap checks, read-back verification and OpenTelemetry tracing.",
         "image": "https://azhyshchev.de/projects/ai-ads-management/og.png",
-        "dateModified": "2026-12-28",
+        "dateModified": "2026-12-29",
         "inLanguage": "en",
         "keywords": "google ads mcp server, mcp server, fastmcp, google ads api, custom mcp server, mcp server python, ai agent guardrails, opentelemetry, cloud trace, claude code",
         "mainEntityOfPage": { "@id": "https://azhyshchev.de/projects/ai-ads-management/#webpage" },
@@ -62,7 +62,7 @@
         "name": "AI Agent for Google Ads via MCP Server | Mikhail Azhyshchev",
         "isPartOf": { "@id": "https://azhyshchev.de/#website" },
         "inLanguage": "en",
-        "dateModified": "2026-12-28",
+        "dateModified": "2026-12-29",
         "breadcrumb": { "@id": "https://azhyshchev.de/projects/ai-ads-management/#breadcrumb" }
       },
       {
@@ -82,7 +82,7 @@
             "name": "What is a Google Ads MCP server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It is a program that exposes Google Ads operations as tools an AI agent can call over the Model Context Protocol. Google ships an official one that only reads. Mine is a custom MCP server in Python with 36 tools, 24 to read and 12 to change an account, and it holds my business rules, so an agent such as Claude Code cannot send arbitrary API calls."
+              "text": "It is a program that exposes Google Ads operations as tools an AI agent can call over the Model Context Protocol. Google's official server (v0.0.7) supports reporting and limited propose-and-confirm mutations for negatives, labels and assets. Mine (safe-google-ads-mcp v1.4) is a self-hosted Python FastMCP server with 68 task-level tools (33 read, 35 write), 10 built-in skills and hard budget caps in code."
             }
           },
           {
@@ -90,7 +90,7 @@
             "name": "Why not use Google's official Google Ads MCP server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Google's documentation describes it as read-only: it lists accounts, runs GAQL queries and returns resource metadata. It cannot modify bids, pause campaigns or create assets. Writing means calling the Google Ads API mutate methods directly, and the API executes what it is sent. So the rules about how far a bid may move or how many ads may run have to live in a layer I own."
+              "text": "As of December 2026 (v0.0.7), Google's official MCP server supports GAQL reads plus propose-and-confirm mutations for standalone assets, labels and negative keywords, but its documentation explicitly states it still cannot create, modify, pause or enable campaigns, ad groups, ads, budgets, bids or Shopping. Full account management requires your own backend layer with business rules and budget caps enforced in code."
             }
           },
           {
@@ -98,7 +98,7 @@
             "name": "How do you stop an AI agent from overspending in Google Ads?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "I put the limits in code instead of the prompt. A campaign CPC ceiling moves only in steps of 0.05 EUR and must stay within 0.10 to 3.00 EUR, the daily budget within 1.00 to 100.00 EUR, and a request outside the range is refused before Google is called. A preflight gate also blocks every ad tool until the log check has passed."
+              "text": "I put the limits in code instead of the prompt. In v1.4, an account-wide daily budget cap (100 EUR default in config/policy.local.json) blocks any budget raise or campaign enable that would exceed the ceiling. CPC ceilings move only in 0.05 EUR steps within 0.10 to 3.00 EUR, new Shopping campaigns are always created paused, empty ad groups cannot be enabled, every budget or status mutation is read back from Google, and a preflight gate blocks tools until the log check passes."
             }
           },
           {
@@ -122,7 +122,7 @@
             "name": "Can Claude Code manage Google Ads?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It can with a server behind it. In my setup Claude Code reads campaigns, search terms and change history, then changes budgets, CPC ceilings, negative keywords and ads through the 12 write tools. In my setup it has no direct API access, only the server. Every call passes the Pydantic rules and the preflight gate and lands in a traced journal. 237 calls were logged from 01.10 to 13.10.2026."
+              "text": "It can with a server behind it. In my setup Claude Code reads campaigns, search terms, Merchant Center readiness and change history, then changes budgets, CPC ceilings, negative keywords, Shopping and ads through 35 guarded write tools (68 tools total). It has no direct API access, only the server. Every call passes Pydantic validation, the account-wide daily budget cap and the preflight gate, and lands in a traced journal."
             }
           }
         ]
@@ -255,26 +255,59 @@
         </nav>
 
         <div class="project-hero">
-          <div class="project-type">Engineering Case · MCP Server · Google Ads API</div>
+          <div class="project-type">Engineering Case · FastMCP v1.4 · Google Ads API · Open Source (MIT)</div>
           <h1 class="project-title">How to Manage Google Ads with an AI Agent: An MCP Server with Business Rules</h1>
           <p class="project-lead">
-            How do you manage Google Ads with an AI agent without risking the budget? The agent should not write to the Google Ads API directly. It works through an MCP server that holds the business rules: bid limits, negative keyword lists, a check before every session and a traced record of every change. Below is that setup running on my own Etsy shop.
+            How do you manage Google Ads with an AI agent without risking the budget? The agent never talks to raw Google Ads API mutates directly. It works through a self-hosted FastMCP server (<strong>v1.4.0, 68 task-level tools, 10 built-in skills, 320+ tests</strong>) that enforces an account-wide daily budget cap, 5-level gap checks, read-back verification, a preflight gate and OpenTelemetry tracing.
           </p>
           <div class="metrics-row">
-            <div class="metric-box"><strong>36 tools</strong><span>24 read · 12 write</span></div>
-            <div class="metric-box"><strong>0.10-3.00 EUR</strong><span>CPC ceiling, ±0.05 EUR steps</span></div>
-            <div class="metric-box"><strong>237 calls</strong><span>traced and journaled, 01.10-13.10.2026</span></div>
+            <div class="metric-box"><strong>68 tools</strong><span>33 read · 35 write · 10 skills</span></div>
+            <div class="metric-box"><strong>Account Cap</strong><span>100 EUR/day total · ±0.05 EUR bid steps</span></div>
+            <div class="metric-box"><strong>320+ tests</strong><span>offline suite + read-back verification</span></div>
             <div class="metric-box"><strong>0.82 → 0.47 EUR</strong><span>average CPC, Jul vs Aug-Sep 2026</span></div>
           </div>
         </div>
 
         <div class="neo-card">
           <div class="section-label">Starting point</div>
-          <h2 class="section-title">Why not the official Google Ads MCP server</h2>
+          <h2 class="section-title">Why one ready tool per task instead of raw API or official Google MCP</h2>
           <div class="prose">
-            <p>This is my own project, built for my Etsy shop MoonBloom, which sells children's wallpapers and runs Google Ads campaigns in DE, AT, ES and FR. The setup of my shop is private, so I show short fragments of it here. The tool itself, without my shop's rules, is open source: <a href="https://github.com/Azhy34/safe-google-ads-mcp" target="_blank" rel="noopener"><strong>Google Ads MCP server on GitHub</strong></a>. You connect it to your own account and set your own limits.</p>
-            <p>My first question was whether I needed to build anything. Google's documentation (developers.google.com, checked 2026-10-13) describes its official Google Ads MCP server as read-only in the current release. It has three tools: <code>list_accessible_customers</code>, <code>search</code> for GAQL queries and <code>get_resource_metadata</code>. In Google's words: "It cannot modify bids, pause campaigns, or create new assets."</p>
-            <p>Write access therefore means calling the mutate methods of the Google Ads API directly. The API executes what it is sent. It has no object locking, so concurrent edits raise <code>CONCURRENT_MODIFICATION_ERROR</code>. Google itself recommends test accounts, <code>validate_only</code> and Change History for making changes safely.</p>
+            <p>This project started on my own e-commerce account (DE, AT, ES and FR) and grew into a completely config-driven, open-source MCP server: <a href="https://github.com/Azhy34/safe-google-ads-mcp?utm_source=portfolio&amp;utm_medium=referral&amp;utm_campaign=ai-ads-management&amp;utm_content=intro_github" target="_blank" rel="noopener"><strong>safe-google-ads-mcp on GitHub (MIT)</strong></a>. Zero niche business logic lives in the Python code: your accounts, domains, target countries, daily budget cap and forbidden words live in one git-ignored <code>config/policy.local.json</code> file. You also no longer need a developer token: Google retired developer tokens in September 2026.</p>
+            <p>Google's official Google Ads MCP server (v0.0.7, checked December 2026) supports GAQL reads plus two-step Propose &amp; Confirm mutations for standalone assets, labels and negative keywords. However, Google's own documentation explicitly states it still cannot create, modify, pause or enable campaigns, ad groups, ads, budgets, bids or Shopping.</p>
+            <p>Connecting an agent to raw Google Ads API mutates creates two problems: the model has to stitch together up to 14 queries just to audit one ad group (each step is a hallucination risk), and the API executes whatever is sent with no object locking (<code>CONCURRENT_MODIFICATION_ERROR</code>) and no knowledge of your budget ceiling.</p>
+          </div>
+          <div class="table-scroll" style="margin-top:16px;">
+            <table class="compare">
+              <thead>
+                <tr>
+                  <th scope="col">Task</th>
+                  <th scope="col">With raw API / GAQL access</th>
+                  <th scope="col">With safe-google-ads-mcp v1.4</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Audit an ad group</th>
+                  <td>Write and join ~14 queries across keywords, search terms, impression share, ads and assets</td>
+                  <td><code>get_ad_group_audit_brief</code> (1 call)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Start a Search campaign</th>
+                  <td>Create budget, campaign, geos, languages, schedule, ad group and keywords in exact order</td>
+                  <td><code>create_search_campaign</code> (paused by default)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Check Shopping readiness</th>
+                  <td>Compare Google Ads links against Merchant Center feeds manually</td>
+                  <td><code>check_shopping_readiness</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Raise CPC ceiling</th>
+                  <td>Compute a new value and hope it is sensible</td>
+                  <td><code>step_bid_threshold</code> (±0.05 EUR per call)</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
@@ -311,51 +344,75 @@
         </div>
 
         <div class="neo-card">
-          <div class="section-label">Tool surface</div>
-          <h2 class="section-title">Tool catalog: 36 tools over the Google Ads API</h2>
+          <div class="section-label">Tool surface (v1.4)</div>
+          <h2 class="section-title">Tool catalog: 68 tools and 10 built-in skills over the Google Ads API</h2>
           <div class="prose">
-            <p>24 tools read and 12 write. I grouped them by what they are for.</p>
+            <p>33 tools only read and 35 change the account, grouped into 9 domains. The server also ships <strong>10 built-in Agent Skills (playbooks)</strong> over MCP (Campaign Auditor, Bid Ladder, Golden RSA Writer, Hub &amp; Spoke Ad Groups, Conversion Tracking, Search Terms &amp; GA4 Miner, Shopping Campaigns, Image Assets, Geo Targeting, FastMCP Manager), so switching between Claude Code, Cursor or Gemini never changes the rules.</p>
           </div>
           <div class="table-scroll">
             <table class="compare">
               <thead>
                 <tr>
-                  <th scope="col">Group</th>
-                  <th scope="col">Tools</th>
+                  <th scope="col">Domain</th>
+                  <th scope="col">Key tools</th>
                   <th scope="col">Read / write</th>
-                  <th scope="col">Rule it carries</th>
+                  <th scope="col">Rule / invariant it carries</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">Preflight, journal, observability (7)</th>
-                  <td><code>preflight_log_check</code> <code>get_change_history</code> <code>verify_changes_logged</code> <code>get_cloud_logs</code> <code>get_cloud_trace</code> <code>analyze_tool_health</code> <code>evaluate_agent_process</code></td>
-                  <td>7 read</td>
-                  <td>Opens or keeps shut the preflight gate, reconciles Google's change history with the journal, scores tool health and agent behaviour.</td>
+                  <th scope="row">Audits &amp; diagnostics (10)</th>
+                  <td><code>get_campaign_audit_scorecard</code> <code>get_ad_group_audit_brief</code> <code>audit_campaign_4level_shield</code> <code>get_daily_performance</code> <code>get_impression_share_loss</code> <code>mine_search_terms_and_harvest_negatives</code> <code>audit_geo_physical_locations</code> <code>fetch_google_ai_recommendations</code> <code>search_keyword_ideas</code> <code>get_change_history</code></td>
+                  <td>10 read</td>
+                  <td>Two-stage low-token audit engine: scorecard ranks ad groups, brief combines ~14 queries in 1 call and flags gaps at Campaign, Ad Group, Ad and Asset levels.</td>
                 </tr>
                 <tr>
-                  <th scope="row">Campaigns, budgets, bids (10)</th>
-                  <td><code>get_campaigns</code> <code>get_campaign_details</code> <code>get_campaign_targeting_overview</code> <code>get_ad_groups</code> <code>get_ad_group_keywords</code><br>Write: <code>toggle_campaign_status</code> <code>set_campaign_daily_budget</code> <code>step_bid_threshold</code> <code>set_ad_group_cpc_bid</code> <code>set_keyword_status</code></td>
-                  <td>5 read · 5 write</td>
-                  <td>CPC ceiling in steps of 0.05 EUR within 0.10-3.00 EUR, daily budget 1.00-100.00 EUR in whole cents, ad group bid 0.05-3.00 EUR for MANUAL_CPC only.</td>
+                  <th scope="row">Campaigns, budgets &amp; bids (10)</th>
+                  <td><code>get_campaigns</code> <code>get_campaign_details</code> <code>get_campaign_targeting_overview</code><br>Write: <code>create_search_campaign</code> <code>toggle_campaign_status</code> <code>set_campaign_daily_budget</code> <code>step_bid_threshold</code> <code>set_campaign_location</code> <code>set_campaign_dates</code> <code>rename_campaign</code></td>
+                  <td>3 read · 7 write</td>
+                  <td>Account-wide daily budget cap (100 EUR default in policy), daily budget 1.00-100.00 EUR in whole cents, CPC ceiling ±0.05 EUR within 0.10-3.00 EUR, last target country cannot be removed, read-back after writes.</td>
                 </tr>
                 <tr>
-                  <th scope="row">Ads (2)</th>
-                  <td><code>get_campaign_ads</code><br>Write: <code>deploy_golden_rsa</code></td>
-                  <td>1 read · 1 write</td>
-                  <td>15 headlines, 4 descriptions, headline 1 is the Dynamic Keyword Insertion headline, at most 3 enabled RSAs, create and pause in one request.</td>
+                  <th scope="row">Ad groups &amp; keywords (9)</th>
+                  <td><code>get_ad_groups</code> <code>get_ad_group_keywords</code><br>Write: <code>create_ad_group</code> <code>add_ad_group_keywords</code> <code>set_keyword_status</code> <code>set_ad_group_status</code> <code>set_ad_group_cpc_bid</code> <code>set_ad_group_audience_targeting</code> <code>auto_fix_collisions_and_dupes</code></td>
+                  <td>2 read · 7 write</td>
+                  <td>Refuses to enable an ad group without an active keyword and active ad; never pauses the last active ad group; Manual CPC bids bounded 0.05-3.00 EUR; cross-campaign duplicates paused automatically.</td>
                 </tr>
                 <tr>
-                  <th scope="row">Assets (7)</th>
-                  <td><code>get_assets_associations</code> <code>get_assets_performance</code> <code>get_assets_diversity</code> <code>get_campaign_images</code> <code>get_campaign_assets_overview</code><br>Write: <code>link_asset_to_entity</code> <code>unlink_asset_from_entity</code></td>
-                  <td>5 read · 2 write</td>
-                  <td>Reads show coverage and performance. The two writes pass the input shield and the preflight gate like every other write.</td>
+                  <th scope="row">Responsive search ads (5)</th>
+                  <td><code>get_campaign_ads</code><br>Write: <code>deploy_golden_rsa</code> <code>pin_rsa_headline2</code> <code>unpin_rsa_headline2</code> <code>set_ad_status</code></td>
+                  <td>1 read · 4 write</td>
+                  <td>15 headlines, 4 descriptions, DKI headline 1, policy URL rules, max 3 enabled RSAs (atomic create + pause oldest), dry-run default on pinning, never pauses the only active ad.</td>
                 </tr>
                 <tr>
-                  <th scope="row">Search terms, negatives, audits, recommendations (10)</th>
-                  <td><code>mine_search_terms_and_harvest_negatives</code> <code>audit_campaign_4level_shield</code> <code>get_daily_performance</code> <code>get_impression_share_loss</code> <code>fetch_google_ai_recommendations</code> <code>search_keyword_ideas</code><br>Write: <code>apply_negative_shield</code> <code>add_negative_keywords</code> <code>remove_negative_keyword</code> <code>auto_fix_collisions_and_dupes</code></td>
-                  <td>6 read · 4 write</td>
-                  <td>Per-language negative lists (DE 58, FR 40, ES 39 words), duplicates skipped, chunks of 500. Duplicates of the High Intent campaign are paused elsewhere.</td>
+                  <th scope="row">Negative keywords (4)</th>
+                  <td>Write: <code>add_negative_keywords</code> <code>remove_negative_keyword</code> <code>apply_negative_shield</code> <code>sync_shared_negative_list</code></td>
+                  <td>4 write</td>
+                  <td>Per-language policy lists (DE, FR, ES), duplicates skipped, chunked in 500s, shared negative list synchronization across campaigns.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Assets: images, sitelinks, promos (15)</th>
+                  <td><code>get_campaign_assets_overview</code> <code>get_assets_associations</code> <code>get_assets_performance</code> <code>get_assets_diversity</code> <code>get_campaign_images</code><br>Write: <code>create_image_asset</code> <code>preview_sitelink_assets</code> <code>create_sitelink_assets</code> <code>create_callout_assets</code> <code>create_structured_snippet_asset</code> <code>create_promotion_asset</code> <code>create_price_asset</code> <code>sync_price_extension</code> <code>link_asset_to_entity</code> <code>unlink_asset_from_entity</code></td>
+                  <td>5 read · 10 write</td>
+                  <td>Checks allowed site domains and banned words from policy file, dry-run previews for images, sitelinks and promotions, read-back verification.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Shopping &amp; Merchant Center (4)</th>
+                  <td><code>check_shopping_readiness</code> <code>check_merchant_center_link</code><br>Write: <code>create_shopping_campaign</code> <code>set_shopping_product_selection</code></td>
+                  <td>2 read · 2 write</td>
+                  <td>Verifies Merchant Center feed &amp; link before launch; every new Standard Shopping campaign is created strictly <code>PAUSED</code>.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Conversions &amp; invoices (5)</th>
+                  <td><code>check_enhanced_conversions_status</code> <code>get_google_ads_invoices</code> <code>get_demand_gen_currency_floor</code><br>Write: <code>set_conversion_action_goal</code> <code>upload_click_conversion</code></td>
+                  <td>3 read · 2 write</td>
+                  <td>Inspects GA4-linked goals, hashes email/phone before offline click conversion uploads, reads official invoices.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Control &amp; observability (6)</th>
+                  <td><code>preflight_log_check</code> <code>verify_changes_logged</code> <code>evaluate_agent_process</code> <code>analyze_tool_health</code> <code>get_cloud_logs</code> <code>get_cloud_trace</code></td>
+                  <td>6 read</td>
+                  <td>Opens/closes the preflight gate, reconciles Google Change History with the JSONL journal, runs deterministic process evals and Cloud Trace lookups.</td>
                 </tr>
               </tbody>
             </table>
@@ -387,6 +444,21 @@
                   <th scope="row">CPC ceiling (Maximize Clicks)</th>
                   <td><code>tools/campaign_tools.py</code></td>
                   <td class="risk">Steps of ±0.05 EUR only, within 0.10-3.00 EUR, TARGET_SPEND campaigns only. Out of range or uncapped: refused, nothing sent.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Account-wide daily budget cap (v1.4)</th>
+                  <td><code>tools/campaign_tools.py</code> <code>config/policy.local.json</code></td>
+                  <td class="risk">Sums daily budgets across all enabled campaigns. Raising a budget or enabling a paused campaign above the account ceiling (100 EUR default) is blocked locally with <code>ACCOUNT_BUDGET_CAP</code>.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Post-write read-back (v1.4)</th>
+                  <td>Budget, status, date, name, RSA &amp; image writes</td>
+                  <td class="risk">After mutating Google Ads, the tool re-reads the live resource so the agent reports what Google actually saved, not what it requested.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Empty ad group &amp; geo guards</th>
+                  <td><code>tools/adgroup_tools.py</code> <code>tools/campaign_tools.py</code></td>
+                  <td class="risk"><code>set_ad_group_status</code> refuses to enable an ad group missing an active keyword or active ad; <code>set_campaign_location</code> blocks removing the last target country.</td>
                 </tr>
                 <tr>
                   <th scope="row">Daily budget</th>
@@ -616,15 +688,15 @@ if not CEILING_MIN_MICROS &lt;= new_micros &lt;= CEILING_MAX_MICROS:
           <div class="faq">
             <details class="faq-item">
               <summary>What is a Google Ads MCP server?</summary>
-              <div class="faq-a">It is a program that exposes Google Ads operations as tools an AI agent can call over the Model Context Protocol. Google ships an official one that only reads. Mine is a custom MCP server in Python with 36 tools, 24 to read and 12 to change an account, and it holds my business rules, so an agent such as Claude Code cannot send arbitrary API calls.</div>
+              <div class="faq-a">It is a program that exposes Google Ads operations as tools an AI agent can call over the Model Context Protocol. Google's official server (v0.0.7) supports reporting and limited propose-and-confirm mutations for negatives, labels and assets. Mine (safe-google-ads-mcp v1.4) is a self-hosted Python FastMCP server with 68 task-level tools (33 read, 35 write), 10 built-in skills and hard budget caps in code.</div>
             </details>
             <details class="faq-item">
               <summary>Why not use Google's official Google Ads MCP server?</summary>
-              <div class="faq-a">Google's documentation describes it as read-only: it lists accounts, runs GAQL queries and returns resource metadata. It cannot modify bids, pause campaigns or create assets. Writing means calling the Google Ads API mutate methods directly, and the API executes what it is sent. So the rules about how far a bid may move or how many ads may run have to live in a layer I own.</div>
+              <div class="faq-a">As of December 2026 (v0.0.7), Google's official MCP server supports GAQL reads plus propose-and-confirm mutations for standalone assets, labels and negative keywords, but its documentation explicitly states it still cannot create, modify, pause or enable campaigns, ad groups, ads, budgets, bids or Shopping. Full account management requires your own backend layer with business rules and budget caps enforced in code.</div>
             </details>
             <details class="faq-item">
               <summary>How do you stop an AI agent from overspending in Google Ads?</summary>
-              <div class="faq-a">I put the limits in code instead of the prompt. A campaign CPC ceiling moves only in steps of 0.05 EUR and must stay within 0.10 to 3.00 EUR, the daily budget within 1.00 to 100.00 EUR, and a request outside the range is refused before Google is called. A preflight gate also blocks every ad tool until the log check has passed.</div>
+              <div class="faq-a">I put the limits in code instead of the prompt. In v1.4, an account-wide daily budget cap (100 EUR default in config/policy.local.json) blocks any budget raise or campaign enable that would exceed the ceiling. CPC ceilings move only in 0.05 EUR steps within 0.10 to 3.00 EUR, new Shopping campaigns are always created paused, empty ad groups cannot be enabled, every budget or status mutation is read back from Google, and a preflight gate blocks tools until the log check passes.</div>
             </details>
             <details class="faq-item">
               <summary>How do you trace what an AI agent did?</summary>
@@ -636,7 +708,7 @@ if not CEILING_MIN_MICROS &lt;= new_micros &lt;= CEILING_MAX_MICROS:
             </details>
             <details class="faq-item">
               <summary>Can Claude Code manage Google Ads?</summary>
-              <div class="faq-a">It can with a server behind it. In my setup Claude Code reads campaigns, search terms and change history, then changes budgets, CPC ceilings, negative keywords and ads through the 12 write tools. In my setup it has no direct API access, only the server. Every call passes the Pydantic rules and the preflight gate and lands in a traced journal. 237 calls were logged from 01.10 to 13.10.2026.</div>
+              <div class="faq-a">It can with a server behind it. In my setup Claude Code reads campaigns, search terms, Merchant Center readiness and change history, then changes budgets, CPC ceilings, negative keywords, Shopping and ads through 35 guarded write tools (68 tools total). It has no direct API access, only the server. Every call passes Pydantic validation, the account-wide daily budget cap and the preflight gate, and lands in a traced journal.</div>
             </details>
           </div>
         </div>
@@ -664,7 +736,7 @@ if not CEILING_MIN_MICROS &lt;= new_micros &lt;= CEILING_MAX_MICROS:
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <a class="cta-btn" href="https://calendly.com/azhyshchev/30min?utm_source=portfolio&amp;utm_medium=website&amp;utm_campaign=booking&amp;utm_content=ai_ads_management_project" target="_blank" rel="noreferrer">Book a 30 min call</a>
-            <a class="cta-btn outline" href="https://github.com/Azhy34/safe-google-ads-mcp" target="_blank" rel="noopener">Code on GitHub</a>
+            <a class="cta-btn outline" href="https://github.com/Azhy34/safe-google-ads-mcp?utm_source=portfolio&amp;utm_medium=referral&amp;utm_campaign=ai-ads-management&amp;utm_content=cta_footer_github" target="_blank" rel="noopener">Code on GitHub</a>
             <a class="cta-btn outline" href="mailto:azhyshchev@gmail.com">Email me</a>
             <a class="cta-btn outline" href="/projects">All projects</a>
           </div>
